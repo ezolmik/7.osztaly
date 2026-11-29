@@ -1,0 +1,26 @@
+{
+  "cim": "Szögek aránya egy háromszögben",
+  "szoveg": "Egy háromszög két belső szögének aránya 4 : 5. A harmadik belső szög 37°-kal nagyobb, mint a háromszög legkisebb belső szöge.",
+  "cimkek": [
+    "szogek-aranya"
+  ],
+  "forras": {
+    "pdf_oldal": 19,
+    "nyomtatasi_oldal": 33,
+    "feladatszam": 7
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkorák a háromszög belső szögei? Írd le a számolás menetét is!",
+      "valasz": [
+        [
+          44,
+          55,
+          81
+        ]
+      ],
+      "mintamegoldas": "Az első két szög 4x és 5x. A harmadik szög nagyobb a legkisebbnél, ezért 4x a legkisebb, a harmadik pedig 4x + 37°. A szögösszegből 13x + 37° = 180°, így x = 11°. A szögek 44°, 55° és 81°.",
+      "tipus": "szamlistak"
+    }
+  ]
+}

@@ -32,7 +32,11 @@ def image_error(folder, value, field):
     return None
 
 
-def validate_content(folder, task):
+def validate_content(folder, task, known_tags):
+    for tag in task.get("cimkek", []):
+        if tag not in known_tags:
+            yield f"cimkek: ismeretlen címke ({tag})"
+
     problem = image_error(folder, task.get("abra"), "abra")
     if problem:
         yield problem
@@ -68,7 +72,7 @@ def is_browser_number(number):
     return math.isfinite(number)
 
 
-def task_problems(folder, validator):
+def task_problems(folder, validator, known_tags):
     try:
         task = read_json(folder / "feladat.json")
     except (OSError, ValueError) as exc:
@@ -81,7 +85,7 @@ def task_problems(folder, validator):
             location = ".".join(map(str, error.absolute_path)) or "feladat.json"
             messages.append(f"{location}: {error.message}")
         return messages
-    return list(validate_content(folder, task))
+    return list(validate_content(folder, task, known_tags))
 
 
 def write_index(ids):
@@ -102,6 +106,7 @@ def write_index(ids):
 
 def main():
     validator = Draft202012Validator(read_json(TOOLS / "feladat.schema.json"))
+    known_tags = set(read_json(TOOLS / "cimkek.json"))
     DATA.mkdir(exist_ok=True)
     folders = sorted(
         (p for p in DATA.iterdir() if p.is_dir() and TASK_ID.fullmatch(p.name)),
@@ -111,7 +116,7 @@ def main():
     problems = [
         f"{folder.name}: {problem}"
         for folder in folders
-        for problem in task_problems(folder, validator)
+        for problem in task_problems(folder, validator, known_tags)
     ]
     if problems:
         print("\n".join(problems), file=sys.stderr)

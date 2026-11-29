@@ -1,6 +1,6 @@
 # Szögszámítás
 
-Hetedikes gyakorló a nyolcadikos felvételik alapján. A 2. sprint játékában három mintafeladat próbálható ki. A böngésző egy feladatot mutat egyszerre. Az **Ellenőrzés** alkérdésenként jelez. Az **Új feladat** a bankból sorsol. Egy körön belül minden feladat egyszer jön elő. Az **Előző feladat** gombbal az adott körben vissza lehet térni a korábbi válaszokhoz.
+Nyolcadikos felvételi gyakorló. A játékban 18 feladat próbálható ki (3. sprint). A böngésző egy feladatot mutat egyszerre. Az **Ellenőrzés** alkérdésenként jelez. Az **Új feladat** a bankból sorsol. Egy körön belül minden feladat egyszer jön elő. Az **Előző feladat** gombbal az adott körben vissza lehet térni a korábbi válaszokhoz.
 
 ## Helyi megnyitás
 
@@ -16,8 +16,9 @@ A böngészőben nyisd meg a [http://127.0.0.1:8000/](http://127.0.0.1:8000/) c�
 ## Új feladat felvétele
 
 1. Hozd létre a `data/f038/` mappát, és tedd bele a `feladat.json` fájlt. Ábrás feladatnál az ábra is ebbe a mappába kerül.
-2. Futtasd a feladatlista frissítését. A szkript ellenőrzi az adatokat és az ábrák meglétét.
-3. Töltsd újra a játékot. Egy feladat törlésekor vedd ki a mappáját, és futtasd újra ugyanazt a szkriptet.
+2. Add meg a feladathoz tartozó témákat a `cimkek` mezőben. A választható címkéket lejjebb találod.
+3. Futtasd a feladatlista frissítését. A szkript ellenőrzi az adatokat, a címkéket és az ábrák meglétét.
+4. Töltsd újra a játékot. Egy feladat törlésekor vedd ki a mappáját, és futtasd újra ugyanazt a szkriptet.
 
 A frissítéshez szükséges függőség egyszeri telepítése a játék könyvtárában.
 
@@ -33,6 +34,20 @@ Frissítés a mappák változtatása után.
 ```
 
 Sikeres futáskor a szkript újraírja a `data/index.json`-t. Ha nincs feladat, a fájlba `[]` kerül. Hibás feladatfájlnál a szkript kiírja a mappát és a hibás mezőt. A publikálási folyamatban ugyanez a lépés futtatható az oldalfájlok feltöltése előtt. A játék relatív útvonalakat használ, így például a `jatekok/szogszamitas/` útvonal alatt is fut.
+
+## Témacímkék
+
+A teljes listát a `tools/cimkek.json` tárolja. A feladat `cimkek` mezőjében a címke azonosítója szerepel. Például a 34. feladatnál `"cimkek": ["egyenlo-szaru-haromszog", "szogfelezes"]`.
+
+| Azonosító | Téma |
+|---|---|
+| `egyenlo-szaru-haromszog` | Egyenlő szárú háromszög |
+| `szogfelezes` | Szögfelezés |
+| `magassag-es-meroleges` | Magasság és oldalfelező merőleges |
+| `negyszogek` | Négyszögek |
+| `szogek-aranya` | Szögek aránya |
+
+Olyan címkéket adj meg, amelyek a megoldásban ténylegesen szerepelnek. Több téma is megadható. A címkék a későbbi kereséshez kerültek a feladatfájlokba. A sorszámot a mappa azonosítója adja, például `f025` a 25. feladat.
 
 ## Melyik mintát másoljam?
 

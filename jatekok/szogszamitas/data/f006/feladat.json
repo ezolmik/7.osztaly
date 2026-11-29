@@ -1,0 +1,36 @@
+{
+  "cim": "Külső pont és két egyenlő szárú háromszög",
+  "szoveg": "D a BC oldal C-n túli meghosszabbításán, E az AB oldalon van. AC = EC és AB = DB. Az EBC háromszög E-nél lévő szöge 112°, az ACD háromszög A-nál lévő szöge 7°.",
+  "cimkek": [
+    "egyenlo-szaru-haromszog"
+  ],
+  "forras": {
+    "pdf_oldal": 6,
+    "nyomtatasi_oldal": 16,
+    "feladatszam": 5
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora az ABC háromszög A csúcsánál lévő α szög?",
+      "valasz": 68,
+      "mintamegoldas": "∠AEC = 180° − 112° = 68°. AC = EC, ezért az AEC háromszög másik alapszöge is 68°. Ez az α."
+    },
+    {
+      "szoveg": "Mekkora az ABD háromszög D csúcsánál lévő δ szög?",
+      "valasz": 75,
+      "mintamegoldas": "∠DAB = 7° + 68° = 75°. AB = DB, ezért az ABD háromszög A-nál és D-nél lévő alapszöge azonos. Így δ = 75°."
+    },
+    {
+      "szoveg": "Mekkora az ABC háromszög C csúcsánál lévő γ szög?",
+      "valasz": 82,
+      "mintamegoldas": "A γ az ACD háromszög C-nél lévő külső szöge. A két távolabbi belső szög összege 7° + 75° = 82°."
+    },
+    {
+      "szoveg": "Mekkora az ABC háromszög B csúcsánál lévő β szög?",
+      "valasz": 30,
+      "mintamegoldas": "Az ABC háromszög szögösszegéből β = 180° − 68° − 82° = 30°."
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "A, E, B egy egyenesen vannak. B, C, D egy egyenesen vannak. ∠CEB = 112°, ∠DAC = 7°. α a BAC, δ az ADB, γ az ACB, β az ABC szög."
+}

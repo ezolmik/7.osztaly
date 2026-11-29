@@ -1,0 +1,44 @@
+{
+  "cim": "Oldalfelező merőleges egy négyszögben",
+  "szoveg": "Az ABCD négyszög CB oldala 6 cm. Az f egyenes a DC oldal felezőmerőlegese, és az AB oldalt a P pontban metszi. AP = AD és CP = CB. A CDP szög 70°, a PCB szög 30°.",
+  "cimkek": [
+    "negyszogek",
+    "magassag-es-meroleges",
+    "egyenlo-szaru-haromszog"
+  ],
+  "forras": {
+    "pdf_oldal": 25,
+    "nyomtatasi_oldal": 42,
+    "feladatszam": 5
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Hány centiméter hosszú a PD szakasz?",
+      "valasz": 6,
+      "mintamegoldas": "P a DC felezőmerőlegesén van, ezért PD = PC. Mivel PC = CB = 6 cm, PD = 6 cm.",
+      "mertekegyseg": "cm"
+    },
+    {
+      "szoveg": "Mekkora a β szög?",
+      "valasz": 75,
+      "mintamegoldas": "A PCB háromszögben CP = CB. A két alapszög egyenlő, így β = (180° − 30°) : 2 = 75°."
+    },
+    {
+      "szoveg": "Mekkora a δ szög?",
+      "valasz": 20,
+      "mintamegoldas": "PD = PC miatt a DPC háromszög C-nél lévő alapszöge 70°. Az F-nél derékszögű PFC háromszögben δ = 90° − 70° = 20°."
+    },
+    {
+      "szoveg": "Mekkora az ε szög?",
+      "valasz": 65,
+      "mintamegoldas": "A DPC háromszög P-nél lévő szöge 180° − 2 · 70° = 40°. A CPB háromszög P-nél lévő szöge β = 75°. Az APB egyenesszögből ε = 180° − 40° − 75° = 65°."
+    },
+    {
+      "szoveg": "Mekkora az α szög?",
+      "valasz": 50,
+      "mintamegoldas": "AP = AD, így az APD háromszög D-nél és P-nél lévő alapszöge egyaránt 65°. Ebből α = 180° − 2 · 65° = 50°."
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "A, P, B egy egyenesen vannak ebben a sorrendben. A P-n áthaladó f felezőmerőleges a DC oldalt F-ben metszi. P össze van kötve D-vel és C-vel. α a DAB, β a PBC, δ az FPC, ε a DPA szög."
+}

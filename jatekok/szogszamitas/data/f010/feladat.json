@@ -1,0 +1,44 @@
+{
+  "cim": "Szögfelező és oldalfelező merőleges",
+  "szoveg": "Az ABC háromszög B csúcsánál lévő külső szög 147°. Az f egyenes az AC oldal felezőmerőlegese, a g félegyenes a C csúcsnál lévő belső szög felezője. f és g az AB oldal P pontjában metszik egymást.",
+  "cimkek": [
+    "szogfelezes",
+    "magassag-es-meroleges",
+    "egyenlo-szaru-haromszog"
+  ],
+  "forras": {
+    "pdf_oldal": 10,
+    "nyomtatasi_oldal": 24,
+    "feladatszam": 5
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora az ABC háromszög B csúcsánál lévő β szög?",
+      "valasz": 33,
+      "mintamegoldas": "A B csúcsnál a belső és külső szög összege 180°. Így β = 180° − 147° = 33°."
+    },
+    {
+      "szoveg": "Milyen az APC hegyesszögű háromszög az oldalai szerint?",
+      "valasz": "Egyenlő szárú",
+      "mintamegoldas": "P az AC oldal felezőmerőlegesén fekszik, ezért PA = PC. Az APC háromszög egyenlő szárú.",
+      "tipus": "valasztas",
+      "lehetosegek": [
+        "Különböző oldalú",
+        "Egyenlő szárú",
+        "Szabályos"
+      ]
+    },
+    {
+      "szoveg": "Mekkora az ABC háromszög A csúcsánál lévő α szög?",
+      "valasz": 49,
+      "mintamegoldas": "Az APC háromszögben ∠PAC = ∠ACP, a C-nél lévő szög másik fele is ugyanekkora. Így γ = 2α, ezért az ABC háromszögben 3α + 33° = 180°. Innen α = 49°."
+    },
+    {
+      "szoveg": "Mekkora az ABC háromszög C csúcsánál lévő γ szög?",
+      "valasz": 98,
+      "mintamegoldas": "A C-nél lévő szög két 49°-os részből áll. Így γ = 98°."
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "A, P és B egy egyenesen vannak. Az f felezőmerőleges az AC szakaszt F-ben metszi. A g szögfelező C-ből P-be fut. α, β, γ az ABC háromszög A, B, illetve C csúcsánál lévő belső szöge."
+}
