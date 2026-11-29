@@ -18,3 +18,6 @@ Nyisd meg az index.html-t böngészőben. Nincs telepítés, hálózat vagy kül
 
 ## 1.3 – Dramaturgia
 Hat szerkesztési képernyő, négy bizonyítási kérdés, fokozatos a/b/c/d hosszjelölések. A megtévesztő rajz az 1.2 koordinátáit használja. A valódi szerkesztés és a leleplezés a következő sprintek feladata. A tétel szándékosan hamis; tanórán a leleplezésig is el kell jutni.
+
+## Sprint 1.4
+A második bizonyítási lépés a szögfelező távolságtulajdonságára és az átfogó–befogó egybevágóságra épül. A c jelölés már a kérdés előtt látható, a b csak helyes válasz után.

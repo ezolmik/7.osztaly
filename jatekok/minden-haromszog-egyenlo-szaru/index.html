@@ -14,7 +14,7 @@ const stages=[
 ['Kössük össze P-t a két alsó csúccsal!','Ezzel elkészült a szerkesztés.']];
 const steps=[
 {q:'A két színezett háromszög egybevágó. Miért?',ctx:'Az alap két fele egyenlő, a függőleges oldal közös, a közbezárt szög derékszög.',opts:['Két oldal és a közbezárt szög alapján.','Három oldal alapján.','Három szög alapján.'],ok:0,why:'A két átfogó tehát egyenlő hosszú. Jelöljük a hosszukat a-val.',polys:['APM','BPM']},
-{q:'A felső két háromszög is egybevágó. Miért?',ctx:'Közös az átfogójuk, a felső szögek egyenlők, a talppontoknál derékszög van.',opts:['Két oldal és a közbezárt szög alapján.','Egy oldal és a rajta fekvő két szög alapján.','Három oldal alapján.'],ok:1,why:'A harmadik szögek is egyenlők. A közös átfogó és a rajta fekvő két szög alapján a háromszögek egybevágók. A megfelelő befogók hossza b, illetve c.',polys:['CPU','CPV']},
+{q:'A felső két háromszög is egybevágó. Miért?',ctx:'A szögfelező minden pontja egyenlő távolságra van a szög száraitól, ezért a két merőleges szakasz hossza c. Az átfogó közös.',opts:['Két oldal és a közbezárt szög alapján.','Két oldal és a hosszabbikkal szemközti szög alapján.','Három oldal alapján.'],ok:1,why:'A közös átfogó és a c hosszú befogó mellett a hosszabbikkal szemközti szög mindkét esetben derékszög. A másik két befogó hossza tehát egyaránt b.',polys:['CPU','CPV']},
 {q:'Most a két oldalsó háromszöget figyeld! Miért egybevágók?',ctx:'Mindkét átfogó a hosszú, egy-egy befogójuk c hosszú.',opts:['Két szög alapján.','Két oldal és a közbezárt szög alapján.','Két oldal és a hosszabbikkal szemközti szög alapján.'],ok:2,why:'Az átfogó és egy befogó egyezik. A másik két befogó hossza is egyenlő: legyen d.',polys:['APU','BPV']},
 {q:'Mekkora a háromszög két szára?',ctx:'Olvasd le a színes szakaszok hosszát az ábráról!',opts:['Mindkettő b + d.','Az egyik b + c, a másik a + d.','Mindkettő a + c.'],ok:0,why:'Mindkét szár egy b és egy d hosszúságú szakaszból áll.',polys:[]}];
 let stage=0,answers=Array(4).fill(null),furthest=0;
@@ -37,7 +37,8 @@ if(full){line('A','P','thin dash');line('B','P','thin dash')}
 if(final){for(const [a,b,c] of [['C','U','#387dc4'],['C','V','#387dc4'],['A','U','#b47724'],['B','V','#b47724']])line(a,b,'thin',{style:`stroke:${c};stroke-width:3.5;stroke-linecap:round`})}
 for(const k of ['A','B','C',...(stage>=1?['M']:[]),...(stage>=3?['P']:[]),...(stage>=4?['U','V']:[])])point(k);
 if(solved(0)&&!final){len(275,315,'a','#285fa0');len(413,316,'a','#285fa0')}
-if(solved(1)){len(267,183,'b','#387dc4');len(379,181,'b','#387dc4');if(!final){len(300,276,'c','#237b65');len(377,274,'c','#237b65')}}
+if(solved(1)){len(267,183,'b','#387dc4');len(379,181,'b','#387dc4')}
+if(stage>=7&&!final){len(300,276,'c','#237b65');len(377,274,'c','#237b65')}
 if(solved(2)){len(216,296,'d','#b47724');len(456,295,'d','#b47724')}
 $('legend').style.display=i>=0&&i<3?'flex':'none';}
 function render(){furthest=Math.max(furthest,stage);const i=stage-6,build=stage<6,done=stage===10,s=steps[i];$('counter').textContent=build?`Szerkesztés · ${stage+1} / 6`:done?'A bizonyítás vége':`Bizonyítás · ${i+1} / 4`;$('question').textContent=build?stages[stage][0]:done?'A tételt bebizonyítottuk.':s.q;$('context').textContent=build?stages[stage][1]:done?'A választott háromszög tetszőleges volt.':s.ctx;$('options').replaceChildren();$('feedback').replaceChildren();$('formula').replaceChildren();$('progress').replaceChildren();
