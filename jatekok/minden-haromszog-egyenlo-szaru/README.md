@@ -15,3 +15,6 @@ Nyisd meg az index.html-t böngészőben. Nincs telepítés, hálózat vagy kül
 2. Valódi dinamikus szerkesztés, metszéspont, talppontok, egyenlő szárú eset.
 3. Hibakeresés, összehasonlítás és leleplezés.
 4. Vizuális finomítás, szélső esetek, mobiltesztek.
+
+## 1.3 – Dramaturgia
+Hat szerkesztési képernyő, négy bizonyítási kérdés, fokozatos a/b/c/d hosszjelölések. A megtévesztő rajz az 1.2 koordinátáit használja. A valódi szerkesztés és a leleplezés a következő sprintek feladata. A tétel szándékosan hamis; tanórán a leleplezésig is el kell jutni.
