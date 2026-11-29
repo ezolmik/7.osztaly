@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Szögszámítás</title>
+  <link rel="stylesheet" href="stilus.css">
+  <script src="jatek.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <h1>Szögszámítás</h1>
+      <p id="progress" class="progress" aria-live="polite" hidden></p>
+    </header>
+
+    <section aria-label="Feladat">
+      <p id="bank-status" class="bank-status" role="status">Feladatok betöltése…</p>
+      <button id="retry" class="secondary" type="button" hidden>Újrapróbálom</button>
+      <div id="task"></div>
+      <nav id="navigation" class="navigation" aria-label="Váltás a feladatok között" hidden>
+        <button id="previous" class="secondary" type="button">← Előző feladat</button>
+        <button id="next" class="primary" type="button">Új feladat →</button>
+      </nav>
+      <noscript>A játék futtatásához engedélyezd a JavaScriptet a böngészőben.</noscript>
+    </section>
+  </main>
+</body>
+</html>

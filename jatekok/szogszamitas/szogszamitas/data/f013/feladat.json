@@ -1,0 +1,32 @@
+{
+  "cim": "Külső szögfelező és magasságvonal",
+  "szoveg": "Az f az ABC háromszög B csúcsánál lévő külső szög felezője. Az e az A csúcsból induló magasságvonal. Az f és e D-ben metszik egymást. Az ábrán jelölt ∠BDA = 28° és ∠CAD = 15°.",
+  "cimkek": [
+    "szogfelezes",
+    "magassag-es-meroleges"
+  ],
+  "forras": {
+    "pdf_oldal": 13,
+    "nyomtatasi_oldal": 27,
+    "feladatszam": 5
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora az ABC háromszög C csúcsánál lévő γ szög?",
+      "valasz": 105,
+      "mintamegoldas": "Legyen H az e és BC metszéspontja. Az AHC derékszögű háromszögben ∠ACH = 90° − 15° = 75°. A γ ennek a mellékszöge, ezért γ = 105°."
+    },
+    {
+      "szoveg": "Mekkora az ABC háromszög B csúcsánál lévő β szög?",
+      "valasz": 56,
+      "mintamegoldas": "A BDH derékszögű háromszögben ∠DBH = 90° − 28° = 62°. Ez a B-nél lévő külső szög fele, így a teljes külső szög 124°. Innen β = 180° − 124° = 56°."
+    },
+    {
+      "szoveg": "Mekkora az ABC háromszög A csúcsánál lévő α szög?",
+      "valasz": 19,
+      "mintamegoldas": "Az ABC háromszög szögösszegéből α = 180° − 105° − 56° = 19°."
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "B, C és a magasság talppontja ebben a sorrendben vannak egy egyenesen. A magasság egyenesén A és D között van a talppont. A B-ből induló külső szögfelező D-n halad át. α, β, γ rendre az A, B, C csúcs belső szöge."
+}

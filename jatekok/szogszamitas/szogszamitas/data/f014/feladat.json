@@ -1,0 +1,31 @@
+{
+  "cim": "Átlók és egyenlő szakaszok",
+  "szoveg": "Az ABCD négyszög átlói P-ben metszik egymást. AB = AC, CB = CP és PA = PD. A CAB szög 20°.",
+  "cimkek": [
+    "egyenlo-szaru-haromszog"
+  ],
+  "forras": {
+    "pdf_oldal": 14,
+    "nyomtatasi_oldal": 28,
+    "feladatszam": 5
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora az ABC háromszög C csúcsánál lévő γ szög?",
+      "valasz": 80,
+      "mintamegoldas": "AB = AC, ezért a két alapszög egyenlő. Így γ = (180° − 20°) : 2 = 80°."
+    },
+    {
+      "szoveg": "Mekkora az APD háromszög P csúcsánál lévő ε szög?",
+      "valasz": 50,
+      "mintamegoldas": "A BCP háromszögben CB = CP, a C-nél lévő szárszög γ = 80°. Így ∠CPB = 50°. Az ε ennek a csúcsszöge, tehát 50°."
+    },
+    {
+      "szoveg": "Mekkora az ABD háromszög D csúcsánál lévő δ szög?",
+      "valasz": 65,
+      "mintamegoldas": "Az APD háromszögben PA = PD és a P-nél lévő szárszög 50°. A D-nél lévő alapszög δ = (180° − 50°) : 2 = 65°."
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "A P pont az AC és BD átló metszéspontja. γ az ACB, ε az APD, δ az ADB szög."
+}

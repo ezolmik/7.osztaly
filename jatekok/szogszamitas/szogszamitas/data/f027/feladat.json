@@ -1,0 +1,43 @@
+{
+  "cim": "Elforgatás és négyszög",
+  "szoveg": "Az ABC egyenlő szárú háromszögben AB = AC és α = 30°. A háromszöget C körül elforgattuk, így A képe D, B képe E lett. A BCD szög az ábrán jelölt δ = 135°.",
+  "cimkek": [
+    "egyenlo-szaru-haromszog",
+    "negyszogek"
+  ],
+  "forras": {
+    "pdf_oldal": 27,
+    "nyomtatasi_oldal": 46,
+    "feladatszam": 6
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora az ABC háromszög B csúcsánál lévő β szög?",
+      "valasz": 75,
+      "mintamegoldas": "Az ABC háromszög két alapszöge egyenlő, ezért β = (180° − 30°) : 2 = 75°."
+    },
+    {
+      "szoveg": "Mekkora az ε szög?",
+      "valasz": 75,
+      "mintamegoldas": "A C körüli szögek közül ∠BCA = 75°, ∠ECD = 75° az elforgatás miatt, és ∠DCB = 135°. Együtt ε-szal teljes szöget adnak, így ε = 360° − 75° − 75° − 135° = 75°."
+    },
+    {
+      "szoveg": "Mekkora a μ szög?",
+      "valasz": 15,
+      "mintamegoldas": "Az A felőli BCE szög 75° + 75° = 150°. Az elforgatás miatt CB = CE, így a BCE háromszög E-nél lévő alapszöge μ = (180° − 150°) : 2 = 15°."
+    },
+    {
+      "szoveg": "Milyen speciális négyszög az ABCE? Indokold a választásodat!",
+      "valasz": "Deltoid",
+      "mintamegoldas": "CB = CE, az AC oldal közös, és ∠BCA = ∠ACE = 75°. Ezért az ACB és ACE háromszögek egybevágók, így AB = AE is teljesül. A négyszögnek két-két egyenlő hosszú szomszédos oldala van, tehát deltoid.",
+      "tipus": "valasztas",
+      "lehetosegek": [
+        "Téglalap",
+        "Deltoid",
+        "Négyzet"
+      ]
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "Az ABC és a DEC háromszög C-nél kapcsolódik. Az AE és BE szakasz szaggatott. β az ABC, ε az ACE, μ a BEC szög."
+}

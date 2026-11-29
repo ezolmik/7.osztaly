@@ -1,0 +1,36 @@
+{
+  "cim": "Külső szögfelező a C csúcsnál",
+  "szoveg": "Az ABC háromszögben β = 35°, γ = 40°. A C-nél lévő külső szög felezője az AB oldalegyenest P-ben metszi. P az ábra szerint A-n túl helyezkedik el.",
+  "cimkek": [
+    "szogfelezes"
+  ],
+  "forras": {
+    "pdf_oldal": 30,
+    "nyomtatasi_oldal": 51,
+    "feladatszam": 6
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora az α szög?",
+      "valasz": 105,
+      "mintamegoldas": "Az ABC háromszög szögösszegéből α = 180° − 35° − 40° = 105°."
+    },
+    {
+      "szoveg": "Mekkora a PAC szög?",
+      "valasz": 75,
+      "mintamegoldas": "A PAC szög és α mellékszögek. Így ∠PAC = 180° − 105° = 75°."
+    },
+    {
+      "szoveg": "Mekkora az ACP szög?",
+      "valasz": 70,
+      "mintamegoldas": "A C-nél lévő külső szög 180° − 40° = 140°. CP ezt felezi, így ∠ACP = 70°."
+    },
+    {
+      "szoveg": "Mekkora a δ szög?",
+      "valasz": 35,
+      "mintamegoldas": "Az APC háromszög P-nél lévő szöge 180° − 75° − 70° = 35°. Csúcsszöge, δ, szintén 35°."
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "A, B és P egy egyenesen vannak P, A, B sorrendben. CP a C csúcs külső szögét felezi. δ az APC szöggel szemközti csúcsszög."
+}

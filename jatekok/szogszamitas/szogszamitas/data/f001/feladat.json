@@ -1,0 +1,32 @@
+{
+  "cim": "Szögfelező az alap meghosszabbításánál",
+  "szoveg": "Az ABC háromszögben AB = AC és α = 44°. F a BC oldal felezőpontja, D a BC oldal egyenesén helyezkedik el az ábra szerint. G az AB szakasz belső pontja. A DE egyenes a BDG háromszög D-nél lévő belső szögének felezője, és az AF szakaszt L-ben metszi. Az AGD szög 108°.",
+  "cimkek": [
+    "egyenlo-szaru-haromszog",
+    "szogfelezes"
+  ],
+  "forras": {
+    "pdf_oldal": 1,
+    "nyomtatasi_oldal": 1,
+    "feladatszam": 7
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora az ABC háromszög B csúcsánál lévő β szög?",
+      "valasz": 68,
+      "mintamegoldas": "Az egyenlő szárú ABC háromszög két alapszöge egyenlő, ezért β = (180° − 44°) : 2 = 68°."
+    },
+    {
+      "szoveg": "Mekkora a BDG háromszög D csúcsánál lévő δ szög?",
+      "valasz": 40,
+      "mintamegoldas": "Az AGD és a BGD szög összege 180°, ezért ∠BGD = 72°. A BDG háromszögben δ = 180° − 68° − 72° = 40°."
+    },
+    {
+      "szoveg": "Mekkora a μ-val jelölt szög?",
+      "valasz": 110,
+      "mintamegoldas": "DE felezi δ-t, így ∠FDL = 20°. Az egyenlő szárú ABC háromszögben AF merőleges BC-re. Az FLD háromszög L-nél lévő szöge 70°, ennek mellékszöge μ = 110°."
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "B, F, C és D egy egyenesen vannak ebben a sorrendben. Az AB oldalon E és G a B, E, G, A sorrendben követik egymást. GD és ED D-ben találkozik. E, L és D egy egyenesen vannak. α a BAC, β az ABC, δ a GDB és μ az ALD szög."
+}

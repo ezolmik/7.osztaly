@@ -1,0 +1,37 @@
+{
+  "cim": "A magasság és a szögfelező metszésszöge",
+  "szoveg": "Az e félegyenes az ABC háromszög B-nél lévő belső szögének felezője. Az f félegyenes a C-ből induló magasságvonal. Az ábrán ε = 40°, δ = 95°.",
+  "cimkek": [
+    "szogfelezes",
+    "magassag-es-meroleges"
+  ],
+  "forras": {
+    "pdf_oldal": 28,
+    "nyomtatasi_oldal": 47,
+    "feladatszam": 6
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora az ABC háromszög B csúcsánál lévő belső szöge?",
+      "valasz": 50,
+      "mintamegoldas": "A C-ből induló magasságtól B felé eső derékszögű háromszögben a C-nél lévő szög ε = 40°. A B-nél lévő szög ezért 90° − 40° = 50°."
+    },
+    {
+      "szoveg": "Mekkora az α szög?",
+      "valasz": 60,
+      "mintamegoldas": "A B-nél lévő 50°-os szöget e két 25°-os részre osztja. Az A, B és az e–AC metszéspont alkotta háromszög harmadik szöge δ = 95°. Innen α = 180° − 25° − 95° = 60°."
+    },
+    {
+      "szoveg": "Mekkora az ABC háromszög C csúcsánál lévő belső szöge?",
+      "valasz": 70,
+      "mintamegoldas": "Az ABC háromszög szögösszegéből 180° − 50° − 60° = 70°."
+    },
+    {
+      "szoveg": "Mekkora a μ szög?",
+      "valasz": 115,
+      "mintamegoldas": "Az e, f és AB által határolt derékszögű háromszögben a B-nél lévő szög 25°, így az e és f metszéspontjánál a belső szög 65°. A μ ennek a mellékszöge, ezért 115°."
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "A C-ből induló f magasság metszi az AB oldalt. ε a magasság és a CB oldal közötti szög C-nél. A B-ből induló e metszi f-et és az AC oldalt. δ az e és az AC metszéspontjánál az A és B felé nyíló szög. μ az e és f metszéspontjánál az AC és az AB felé nyíló szög."
+}

@@ -1,0 +1,32 @@
+{
+  "cim": "Belső és külső szögfelező",
+  "szoveg": "Az ABC háromszögben f a B csúcsnál lévő belső szög, g az A csúcsnál lévő külső szög felezője. Az f az AC oldalt P-ben, a g egyenest Q-ban metszi. PQ = AQ és ∠AQP = 50°.",
+  "cimkek": [
+    "szogfelezes",
+    "egyenlo-szaru-haromszog"
+  ],
+  "forras": {
+    "pdf_oldal": 15,
+    "nyomtatasi_oldal": 29,
+    "feladatszam": 5
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora az ABC háromszög A csúcsánál lévő α szög?",
+      "valasz": 50,
+      "mintamegoldas": "Az AQP egyenlő szárú háromszög A-nál és P-nél lévő alapszöge egyaránt (180° − 50°) : 2 = 65°. Az A-nál lévő külső szög ennek a kétszerese, 130°, ezért α = 50°."
+    },
+    {
+      "szoveg": "Mekkora az ABC háromszög B csúcsánál lévő β szög?",
+      "valasz": 30,
+      "mintamegoldas": "Az ABQ háromszögben ∠BAQ = 50° + 65° = 115°, és ∠AQB = 50°. Így ∠ABQ = 15°. Ez β fele, tehát β = 30°."
+    },
+    {
+      "szoveg": "Mekkora az ABC háromszög C csúcsánál lévő γ szög?",
+      "valasz": 100,
+      "mintamegoldas": "A háromszög belső szögeinek összegéből γ = 180° − 50° − 30° = 100°."
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "Az f szögfelezőn B, P, Q ebben a sorrendben vannak. Q az A-ból induló g félegyenesen van. Az 50°-os szög szárai QA és QP. α, β, γ rendre az A, B, C csúcs belső szöge."
+}

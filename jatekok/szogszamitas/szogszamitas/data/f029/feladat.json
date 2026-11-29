@@ -1,0 +1,38 @@
+{
+  "cim": "Egyenlő távolságok a felezőmerőlegesen",
+  "szoveg": "Az ABC háromszög B-nél lévő belső szöge 40°. Az f egyenes az AB oldal felezőmerőlegese, Q-ban metszi a BC oldalt. BQ = AC = 8 cm.",
+  "cimkek": [
+    "magassag-es-meroleges",
+    "egyenlo-szaru-haromszog"
+  ],
+  "forras": {
+    "pdf_oldal": 29,
+    "nyomtatasi_oldal": 49,
+    "feladatszam": 6
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Milyen hosszú az AQ szakasz?",
+      "valasz": 8,
+      "mintamegoldas": "Q az AB felezőmerőlegesén fekszik. Ezért AQ = BQ = 8 cm.",
+      "mertekegyseg": "cm"
+    },
+    {
+      "szoveg": "Mekkora a δ szög?",
+      "valasz": 40,
+      "mintamegoldas": "Az ABQ háromszögben AQ = BQ. A B-nél lévő alapszög 40°, ezért δ = 40°."
+    },
+    {
+      "szoveg": "Mekkora az ε szög?",
+      "valasz": 80,
+      "mintamegoldas": "Az ABQ háromszög Q-nál lévő szöge 180° − 2 · 40° = 100°. A vele mellékszöget alkotó ε = 80°."
+    },
+    {
+      "szoveg": "Mekkora a μ szög?",
+      "valasz": 20,
+      "mintamegoldas": "Az ACQ háromszögben AC = AQ, ezért mindkét alapszöge ε = 80°. Így μ = 180° − 2 · 80° = 20°."
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "Q a BC oldalon van, az AQ szakasz be van rajzolva. Az f egyenes az AB oldalt F-ben metszi. δ a BAQ, ε az AQC, μ a CAQ szög."
+}

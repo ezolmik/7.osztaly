@@ -1,0 +1,31 @@
+{
+  "cim": "Két egyenlő szárú háromszög átlókkal",
+  "szoveg": "Az ABCD négyszög átlói P-ben metszik egymást. AB = AD és CB = CA. Az ADB szög 30°, a DPC szög 70°.",
+  "cimkek": [
+    "egyenlo-szaru-haromszog"
+  ],
+  "forras": {
+    "pdf_oldal": 17,
+    "nyomtatasi_oldal": 31,
+    "feladatszam": 5
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora az ABD háromszög A csúcsánál lévő α szög?",
+      "valasz": 120,
+      "mintamegoldas": "AB = AD, így az ABD háromszög alapszögei egyaránt 30°-osak. Innen α = 180° − 2 · 30° = 120°."
+    },
+    {
+      "szoveg": "Mekkora az ABC háromszög B csúcsánál lévő β szög?",
+      "valasz": 80,
+      "mintamegoldas": "Az ABP háromszögben ∠ABP = 30°, és ∠APB = 70°, mert ez a DPC csúcsszöge. Innen ∠BAP = 80°. CA = CB, ezért az ABC háromszög B-nél lévő alapszöge is 80°."
+    },
+    {
+      "szoveg": "Mekkora az ABC háromszög C csúcsánál lévő γ szög?",
+      "valasz": 20,
+      "mintamegoldas": "Az ABC háromszög két alapszöge 80°-os, ezért γ = 180° − 2 · 80° = 20°."
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "Az AC és BD átló metszéspontja P. α a BAD, β az ABC, γ az ACB szög."
+}

@@ -1,0 +1,44 @@
+{
+  "cim": "Derékszögű háromszög és egyenlő szakaszok",
+  "szoveg": "Az ABC háromszög C-nél derékszögű. A BC befogó 5 egység hosszú. A CD szakasz az AB átfogóhoz tartozó magasság. A BCD szög 10°. A CP szakasz felezi az ACD szöget.",
+  "cimkek": [
+    "magassag-es-meroleges",
+    "szogfelezes",
+    "egyenlo-szaru-haromszog"
+  ],
+  "forras": {
+    "pdf_oldal": 36,
+    "nyomtatasi_oldal": 68,
+    "feladatszam": 6
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora a β szög?",
+      "valasz": 80,
+      "mintamegoldas": "A BCD háromszög D-nél derékszögű, C-nél 10°-os a szöge. Ezért β = 90° − 10° = 80°."
+    },
+    {
+      "szoveg": "Mekkora az α szög?",
+      "valasz": 10,
+      "mintamegoldas": "Az ABC háromszögben C-nél derékszög van. Így α = 90° − 80° = 10°."
+    },
+    {
+      "szoveg": "Mekkora a δ szög?",
+      "valasz": 40,
+      "mintamegoldas": "Az ACD szög 90° − 10° = 80°. A CP szögfelező miatt δ = 40°."
+    },
+    {
+      "szoveg": "Mekkora az ε szög?",
+      "valasz": 50,
+      "mintamegoldas": "A CPD háromszög D-nél derékszögű, C-nél 40°-os a szöge, ezért ε = 90° − 40° = 50°."
+    },
+    {
+      "szoveg": "Milyen hosszú a PB szakasz?",
+      "valasz": 5,
+      "mintamegoldas": "A CPB háromszög P-nél lévő szöge 50°. A C-nél lévő szög δ + 10° = 50°. A két egyenlő szöggel szemben egyenlő hosszú oldalak vannak, így PB = BC = 5 egység.",
+      "mertekegyseg": "egység"
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "A, P, D és B ebben a sorrendben vannak az AB átfogón. CD az AB-re merőleges. δ a CP melletti két egyenlő szög egyike C-nél, ε a CPD szög."
+}
