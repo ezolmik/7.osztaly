@@ -1,0 +1,36 @@
+{
+  "cim": "Öt egyenlő szakasz egy négyszögben",
+  "szoveg": "P az ABCD négyszög BC oldalának belső pontja. AP = AB = CP = PD = AD. A BAP szög 20°.",
+  "cimkek": [
+    "egyenlo-szaru-haromszog"
+  ],
+  "forras": {
+    "pdf_oldal": 16,
+    "nyomtatasi_oldal": 30,
+    "feladatszam": 5
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora az ABP háromszög B csúcsánál lévő β szög?",
+      "valasz": 80,
+      "mintamegoldas": "AP = AB, ezért β = (180° − 20°) : 2 = 80°."
+    },
+    {
+      "szoveg": "Mekkora a CDP háromszög P csúcsánál lévő α szög?",
+      "valasz": 40,
+      "mintamegoldas": "∠APB = 80°, így a mellékszöge ∠APC = 100°. Az APD háromszög szabályos, ezért ∠APD = 60°. Innen α = 100° − 60° = 40°."
+    },
+    {
+      "szoveg": "Mekkora az APC háromszög A csúcsánál lévő δ szög?",
+      "valasz": 40,
+      "mintamegoldas": "AP = CP, és a P-nél lévő szárszög 100°. Így δ = (180° − 100°) : 2 = 40°."
+    },
+    {
+      "szoveg": "Mekkora az ACD háromszög C csúcsánál lévő ε szög?",
+      "valasz": 30,
+      "mintamegoldas": "CP = PD, ezért a CDP háromszög C-nél lévő alapszöge (180° − 40°) : 2 = 70°. Az APC háromszög C-nél lévő szöge 40°. A két szög különbsége ε = 30°."
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "B, P, C egy egyenesen vannak. A P pont össze van kötve A-val és D-vel, valamint az AC átló is látszik. β az ABP, α a DPC, δ a PAC, ε az ACD szög."
+}

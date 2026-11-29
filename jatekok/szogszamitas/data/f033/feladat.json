@@ -1,0 +1,53 @@
+{
+  "cim": "Renáta három állítása",
+  "szoveg": "Renáta három állítást írt le egy háromszögről.\n\nA. A háromszög egyenlő szárú.\nB. A háromszög derékszögű.\nC. A háromszögnek van 30°-os szöge.\n\nJanka rajzolt egy háromszöget, amelyre a három állítás közül legalább kettő igaz.",
+  "forras": {
+    "pdf_oldal": 33,
+    "nyomtatasi_oldal": 59,
+    "feladatszam": 6
+  },
+  "kerdesek": [
+    {
+      "jel": "a–b",
+      "szoveg": "Lehet mindhárom állítás igaz Janka háromszögére? Indokold a válaszod!",
+      "tipus": "valasztas",
+      "lehetosegek": [
+        "Igen",
+        "Nem"
+      ],
+      "valasz": "Nem",
+      "mintamegoldas": "Az egyenlő szárú derékszögű háromszög két hegyesszöge 45°-os, így nincs 30°-os szöge."
+    },
+    {
+      "jel": "c",
+      "szoveg": "Mekkorák lehetnek Janka háromszögének szögei? Add meg az összes lehetséges esetet!",
+      "tipus": "szamlistak",
+      "valasz": [
+        [
+          45,
+          45,
+          90
+        ],
+        [
+          30,
+          30,
+          120
+        ],
+        [
+          30,
+          75,
+          75
+        ],
+        [
+          30,
+          60,
+          90
+        ]
+      ],
+      "mintamegoldas": "A és B együtt: 45°, 45°, 90°.\nA és C együtt: ha a 30° az egyik alapszög, akkor 30°, 30°, 120°. Ha a 30° a szárszög, akkor 30°, 75°, 75°.\nB és C együtt: 30°, 60°, 90°."
+    }
+  ],
+  "cimkek": [
+    "egyenlo-szaru-haromszog"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "cim": "Szögfelező és felezőmerőleges",
+  "szoveg": "Az ABC háromszög C-nél lévő belső szögének felezője az e félegyenes. Az f egyenes az AC oldal felezőmerőlegese. Az e és f metszéspontja P, az e az AB oldalt Q-ban metszi. ∠CAP = 40°, ∠PAQ = 20°.",
+  "cimkek": [
+    "szogfelezes",
+    "magassag-es-meroleges",
+    "egyenlo-szaru-haromszog"
+  ],
+  "forras": {
+    "pdf_oldal": 22,
+    "nyomtatasi_oldal": 38,
+    "feladatszam": 5
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora a γ/2 szög?",
+      "valasz": 40,
+      "mintamegoldas": "P az AC felezőmerőlegesén van, így AP = CP. Az APC háromszög A-nál és C-nél lévő alapszöge 40°. Ez a C-nél jelölt γ/2."
+    },
+    {
+      "szoveg": "Mekkora az ε szög?",
+      "valasz": 100,
+      "mintamegoldas": "Az AQC háromszög A-nál lévő szöge 40° + 20° = 60°, a C-nél lévő 40°. A Q-nál lévő belső szög így 80°, ennek mellékszöge ε = 100°."
+    },
+    {
+      "szoveg": "Mekkora a β szög?",
+      "valasz": 40,
+      "mintamegoldas": "A BQC háromszögben a Q-nál lévő szög ε = 100°, a C-nél lévő fél szög 40°. Így β = 180° − 100° − 40° = 40°."
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "P és Q a C-ből induló e egyenesen vannak, ebben a sorrendben. Az AP szakasz az A-nál lévő szöget 40°-os és 20°-os részre osztja. ε a CQB, β az ABC szög."
+}

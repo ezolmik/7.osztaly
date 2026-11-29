@@ -1,0 +1,37 @@
+{
+  "cim": "Négyzet egy ötszögben",
+  "szoveg": "Az ABCDE ötszögben PA = PB = PD = PE, a PBCD négyszög pedig négyzet. Az ABP szög 37°, az EPA szög 60°.",
+  "cimkek": [
+    "negyszogek",
+    "egyenlo-szaru-haromszog"
+  ],
+  "forras": {
+    "pdf_oldal": 3,
+    "nyomtatasi_oldal": 6,
+    "feladatszam": 7
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora az ABP háromszög P csúcsánál lévő α szög?",
+      "valasz": 106,
+      "mintamegoldas": "PA = PB, ezért az ABP háromszög A-nál és B-nél lévő szöge egyaránt 37°. Így α = 180° − 2 · 37° = 106°."
+    },
+    {
+      "szoveg": "Mekkora a DEP háromszög E csúcsánál lévő β szög?",
+      "valasz": 38,
+      "mintamegoldas": "P körül a szögek összege 360°. ∠DPE = 360° − 90° − 106° − 60° = 104°. Mivel PD = PE, β = (180° − 104°) : 2 = 38°."
+    },
+    {
+      "szoveg": "Mekkora a PDA háromszög D csúcsánál lévő γ szög?",
+      "valasz": 8,
+      "mintamegoldas": "A DPA szög az E felőli oldalon 104° + 60° = 164°. PA = PD, így γ = (180° − 164°) : 2 = 8°."
+    },
+    {
+      "szoveg": "Mekkora a DAE háromszög A csúcsánál lévő δ szög?",
+      "valasz": 52,
+      "mintamegoldas": "Az APE háromszögben PA = PE és a szárszög 60°, ezért ∠EAP = 60°. Ebből levonjuk az ∠DAP = γ = 8° szöget. Így δ = 52°."
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "P az ötszög belsejében van, A-val, B-vel, D-vel és E-vel össze van kötve. Az AD szakasz is be van rajzolva. α az APB, β a DEP, γ a PDA, δ a DAE szög. P körül az EPA, APB, BPD, DPE szögek követik egymást."
+}

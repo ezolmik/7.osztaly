@@ -1,0 +1,29 @@
+{
+  "cim": "Háromszög az átmérő fölött",
+  "szoveg": "Az ABC háromszögben a B csúcsnál 80°-os, a C csúcsnál 60°-os szög van, az AB oldal 6 cm. Az AB felezőpontja D. D középponttal 3 cm sugarú kört rajzolunk, amely az AC oldalt az E pontban, a BC oldalt az F pontban metszi az ábra szerint. Tedd követhetővé a számolásodat!",
+  "cimkek": [
+    "egyenlo-szaru-haromszog"
+  ],
+  "forras": {
+    "pdf_oldal": 35,
+    "nyomtatasi_oldal": 65,
+    "feladatszam": 9
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora az EDF szög?",
+      "valasz": 60,
+      "mintamegoldas": "Az ABC háromszögben ∠BAC = 180° − 80° − 60° = 40°. AD = DE, így az ADE háromszög D-nél lévő szöge 180° − 2 · 40° = 100°. BD = DF, ezért a BDF háromszög D-nél lévő szöge 180° − 2 · 80° = 20°. A D körüli ADB egyenesszögből ∠EDF = 180° − 100° − 20° = 60°.",
+      "jel": "a–d"
+    },
+    {
+      "szoveg": "Milyen messze vannak egymástól az E és F pontok?",
+      "valasz": 3,
+      "mintamegoldas": "DE = DF = 3 cm, és a közbezárt szög 60°. Ezért a két alapszög is 60°, az EDF háromszög szabályos. Így EF = 3 cm.",
+      "jel": "e–f",
+      "mertekegyseg": "cm"
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "Az A és B pont a körön van. A D középpont az AB szakasz felezőpontja. E az AC, F a BC oldalon van a kör második metszéspontjaként. Az EF szakasz be van rajzolva."
+}

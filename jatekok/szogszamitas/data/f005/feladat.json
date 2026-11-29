@@ -1,0 +1,36 @@
+{
+  "cim": "Egyenlő szárú háromszög elforgatása",
+  "szoveg": "Az ABC egyenlő szárú háromszöget (AB = AC) az A csúcsa körül 46°-kal elforgattuk. B képe D, C képe E. Az ADE háromszög E csúcsánál lévő szög 75°.",
+  "cimkek": [
+    "egyenlo-szaru-haromszog"
+  ],
+  "forras": {
+    "pdf_oldal": 5,
+    "nyomtatasi_oldal": 14,
+    "feladatszam": 5
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora az ABC háromszög A csúcsánál lévő α szög?",
+      "valasz": 30,
+      "mintamegoldas": "Az ADE háromszögben AD = AE, így a D-nél és E-nél lévő alapszög 75°. Az elforgatás szögtartó, ezért α = ∠DAE = 180° − 2 · 75° = 30°."
+    },
+    {
+      "szoveg": "Mekkora az ACD háromszög A csúcsánál lévő μ szög?",
+      "valasz": 16,
+      "mintamegoldas": "B képe D, ezért ∠BAD = 46°. Ebből levonjuk az α = 30°-os BAC szöget. Így μ = 16°."
+    },
+    {
+      "szoveg": "Mekkora az ABE háromszög E csúcsánál lévő δ szög?",
+      "valasz": 52,
+      "mintamegoldas": "∠BAE = α + ∠CAE = 30° + 46° = 76°. AB = AE, ezért δ = (180° − 76°) : 2 = 52°."
+    },
+    {
+      "szoveg": "Mekkora a BCDE négyszög B csúcsánál lévő β szög?",
+      "valasz": 23,
+      "mintamegoldas": "A B-nél lévő ABC szög 75°, az ABE szög pedig δ = 52° az ABE háromszög egyenlő szárai miatt. Így β = 75° − 52° = 23°."
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "Az A csúcsból az AB, AC, AD és AE sugarak ebben a sorrendben indulnak. ∠CAE = 46°, ∠AED = 75°. α a BAC, μ a CAD, δ az AEB, β az EBC szög."
+}

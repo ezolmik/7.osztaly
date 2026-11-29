@@ -1,0 +1,32 @@
+{
+  "cim": "Két belső szögfelező metszéspontja",
+  "szoveg": "Az ABC háromszögben e az A-nál, f a C-nél lévő belső szög felezője. A két szögfelező Q-ban metszi egymást. Az f az AB oldalt P-ben metszi. AP = AQ és ∠CPB = 110°.",
+  "cimkek": [
+    "szogfelezes",
+    "egyenlo-szaru-haromszog"
+  ],
+  "forras": {
+    "pdf_oldal": 18,
+    "nyomtatasi_oldal": 32,
+    "feladatszam": 5
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora az ABC háromszög A csúcsánál lévő α szög?",
+      "valasz": 80,
+      "mintamegoldas": "A 110°-os szög mellékszöge ∠APQ = 70°. AP = AQ, így az APQ háromszög két alapszöge 70°-os, az A-nál lévő szög pedig 40°. Ez α fele, tehát α = 80°."
+    },
+    {
+      "szoveg": "Mekkora az ABC háromszög C csúcsánál lévő γ szög?",
+      "valasz": 60,
+      "mintamegoldas": "Az APC háromszög A-nál lévő szöge 80°, a P-nél lévő szöge 70°. Így ∠ACP = 30°. A CP szögfelező miatt γ = 60°."
+    },
+    {
+      "szoveg": "Mekkora az ABC háromszög B csúcsánál lévő β szög?",
+      "valasz": 40,
+      "mintamegoldas": "A háromszög szögösszegéből β = 180° − 80° − 60° = 40°."
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "P az AB oldalon fekszik. C, Q és P ezen a sorrendben vannak az f szögfelezőn. Q rajta van az A-ból induló e szögfelezőn. α, β, γ rendre az A, B, C csúcs belső szöge."
+}

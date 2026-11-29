@@ -1,0 +1,43 @@
+{
+  "cim": "Szögfelezés két csúcsnál",
+  "szoveg": "Az ABC háromszög B-nél lévő belső szöge 50°. Az A-ból induló belső szögfelező P-ben metszi a BC oldalt. A δ = ∠APC szög 80°. Az e egyenes felezi δ-t, és az AC oldalt Q-ban metszi.",
+  "cimkek": [
+    "szogfelezes",
+    "egyenlo-szaru-haromszog"
+  ],
+  "forras": {
+    "pdf_oldal": 26,
+    "nyomtatasi_oldal": 44,
+    "feladatszam": 5
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora az α/2 szög?",
+      "valasz": 30,
+      "mintamegoldas": "Az ABP háromszög P-nél lévő szöge 180° − 80° = 100°. Így α/2 = 180° − 100° − 50° = 30°."
+    },
+    {
+      "szoveg": "Mekkora a γ szög?",
+      "valasz": 70,
+      "mintamegoldas": "α = 2 · 30° = 60°. Az ABC háromszög szögösszegéből γ = 180° − 60° − 50° = 70°."
+    },
+    {
+      "szoveg": "Mekkora az ε szög?",
+      "valasz": 70,
+      "mintamegoldas": "A CPQ háromszög P-nél lévő szöge δ/2 = 40°, a C-nél lévő szöge γ = 70°. Így ε = 180° − 40° − 70° = 70°."
+    },
+    {
+      "szoveg": "Milyen a CPQ háromszög az oldalai szerint? Indokold a választásodat!",
+      "valasz": "Egyenlő szárú",
+      "mintamegoldas": "A C-nél és Q-nál lévő szög egyaránt 70°, ezért a velük szemközti oldalak egyenlők: CP = PQ. A CPQ háromszög egyenlő szárú.",
+      "tipus": "valasztas",
+      "lehetosegek": [
+        "Különböző oldalú",
+        "Egyenlő szárú",
+        "Szabályos"
+      ]
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "P a B és C közötti pont, Q az A és C közötti pont. AP felezi az A-nál lévő szöget, PQ felezi az APC szöget. γ a BCA, ε a CQP szög."
+}

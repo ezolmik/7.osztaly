@@ -1,0 +1,32 @@
+{
+  "cim": "Szögfelező egy külső magasság mellett",
+  "szoveg": "Az ABC háromszögben f a B csúcsnál lévő belső szög felezője, e az A csúcsból induló magasságvonal. Az f az AC oldalt P-ben, e-t Q-ban metszi. R a magasság talppontja. ∠BPA = 135°, ∠BQA = 115°.",
+  "cimkek": [
+    "szogfelezes",
+    "magassag-es-meroleges"
+  ],
+  "forras": {
+    "pdf_oldal": 20,
+    "nyomtatasi_oldal": 34,
+    "feladatszam": 5
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora a β/2 szög?",
+      "valasz": 25,
+      "mintamegoldas": "A BQR háromszög Q-nál lévő szöge 180° − 115° = 65°. R-nél derékszög van, ezért a B-nél lévő szög, β/2, 90° − 65° = 25°."
+    },
+    {
+      "szoveg": "Mekkora az α szög?",
+      "valasz": 20,
+      "mintamegoldas": "Az ABP háromszögben a B-nél lévő szög 25°, a P-nél lévő szög 135°. Így α = 180° − 25° − 135° = 20°."
+    },
+    {
+      "szoveg": "Mekkora a γ szög?",
+      "valasz": 110,
+      "mintamegoldas": "β = 2 · 25° = 50°. Az ABC háromszög szögösszege alapján γ = 180° − 20° − 50° = 110°."
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "P az AC oldalon, Q az A és R pontot összekötő magasságvonalon van. B, P és Q rajta vannak az f szögfelezőn. R a B és C egyenesén, C-n túl van. α a BAC, γ a BCA szög."
+}

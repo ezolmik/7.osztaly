@@ -1,0 +1,36 @@
+{
+  "cim": "Egyenlő szárú háromszög segédpontokkal",
+  "szoveg": "Az ABC egyenlő szárú háromszög szárszöge 40°, AB az alapja. E az AB egyenesén, B-n túl van úgy, hogy AE = BC. D az AC szakaszon van úgy, hogy AD = BA. A DE és a BC szakasz G-ben metszi egymást.",
+  "cimkek": [
+    "egyenlo-szaru-haromszog"
+  ],
+  "forras": {
+    "pdf_oldal": 23,
+    "nyomtatasi_oldal": 39,
+    "feladatszam": 5
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora az α szög?",
+      "valasz": 70,
+      "mintamegoldas": "Az egyenlő szárú ABC háromszög két alapszöge egyenlő. Így α = (180° − 40°) : 2 = 70°."
+    },
+    {
+      "szoveg": "Mekkora a β szög?",
+      "valasz": 55,
+      "mintamegoldas": "Az ADB háromszögben AD = AB, a szárszög α = 70°. A D-nél lévő alapszög β = (180° − 70°) : 2 = 55°."
+    },
+    {
+      "szoveg": "Mekkora a δ szög?",
+      "valasz": 30,
+      "mintamegoldas": "Az ADE és ABC háromszögek egybevágók: AD = AB, AE = AC, és a közbezárt A-nál lévő szög 70°. Ezért ∠BEG = ∠AED = 40°. A BGE háromszög B-nél lévő szöge az ABC háromszög külső szöge, azaz 110°. Így ∠BGE = 30°, és csúcsszöge, δ, szintén 30°."
+    },
+    {
+      "szoveg": "Mekkora az ε szög?",
+      "valasz": 125,
+      "mintamegoldas": "Az ADB háromszögben ∠ABD = β = 55°. Ennek mellékszöge ε = 180° − 55° = 125°."
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "A, B, E egy egyenesen vannak, D az A és C közötti pont. A DB és DE szakasz szerepel az ábrán. α a BAC, β az ADB, δ a DGC, ε a DBE szög."
+}

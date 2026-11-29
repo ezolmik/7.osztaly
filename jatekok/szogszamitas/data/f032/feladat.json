@@ -1,0 +1,43 @@
+{
+  "cim": "Két szögfelező és egy különleges négyszög",
+  "szoveg": "Az ABC háromszög AB oldalát mindkét irányban meghosszabbítjuk. A pontok sorrendje P, A, B, Q, és PA = AC, BQ = BC. Az A-nál lévő szög felezője a CQ szakaszt L-ben, a B-nél lévő szög felezője a PC szakaszt K-ban metszi. A két szögfelező O-ban találkozik. ∠OAB = 21°, ∠OBA = 36°.",
+  "cimkek": [
+    "negyszogek",
+    "szogfelezes",
+    "egyenlo-szaru-haromszog"
+  ],
+  "forras": {
+    "pdf_oldal": 32,
+    "nyomtatasi_oldal": 58,
+    "feladatszam": 9
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora az LOK szög?",
+      "valasz": 123,
+      "mintamegoldas": "Az AOB háromszögben ∠AOB = 180° − 21° − 36° = 123°. A LOK az AOB csúcsszöge, ezért ugyanekkora.",
+      "jel": "a"
+    },
+    {
+      "szoveg": "Mekkora az LCK szög? Válaszodat számítással indokold!",
+      "valasz": 123,
+      "mintamegoldas": "∠CAB = 42°, ∠ABC = 72°, így ∠ACB = 66°. A PAC háromszög PA = AC miatt egyenlő szárú, A-nál 180° − 42° = 138°, így ∠KCA = 21°. A BCQ háromszög BQ = BC miatt szintén egyenlő szárú, B-nél 180° − 72° = 108°, ezért ∠BCL = 36°. Így ∠LCK = 21° + 66° + 36° = 123°.",
+      "jel": "b–d"
+    },
+    {
+      "szoveg": "Milyen speciális négyszög a CLOK? Indokold a válaszodat!",
+      "valasz": "Paralelogramma",
+      "mintamegoldas": "A PAC háromszög P-nél lévő alapszöge 21°, ugyanakkora, mint az OAB szög. Így PC párhuzamos AL-lel, tehát CK párhuzamos LO-val. A BCQ háromszög Q-nál lévő alapszöge 36°, ugyanakkora, mint az OBA szög. Így CQ párhuzamos BK-val, tehát CL párhuzamos KO-val. A négyszög mindkét szemközti oldalpárja párhuzamos.",
+      "tipus": "valasztas",
+      "lehetosegek": [
+        "Téglalap",
+        "Paralelogramma",
+        "Négyzet",
+        "Nincs párhuzamos oldalpárja"
+      ],
+      "jel": "e–f"
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "P, A, B, Q egy egyenesen vannak. K a CP szakaszon, L a CQ szakaszon van. Az AL és BK szakasz metszi egymást O-ban. Az ABC háromszög a két külső ponttal is össze van kötve C-n keresztül."
+}

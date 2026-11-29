@@ -1,0 +1,37 @@
+{
+  "cim": "Derékszögű trapéz egy átlóval",
+  "szoveg": "Az ABCD derékszögű trapéz AB alapja és AD szára 8 cm hosszú. A BD átló az AD szárral 50°-os szöget zár be. A C-nél lévő szög derékszög.",
+  "cimkek": [
+    "negyszogek",
+    "egyenlo-szaru-haromszog"
+  ],
+  "forras": {
+    "pdf_oldal": 31,
+    "nyomtatasi_oldal": 55,
+    "feladatszam": 6
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora a β szög?",
+      "valasz": 50,
+      "mintamegoldas": "Az ABD háromszögben AB = AD. A B-nél és a D-nél lévő két alapszög egyenlő, ezért β = 50°."
+    },
+    {
+      "szoveg": "Mekkora az α szög?",
+      "valasz": 80,
+      "mintamegoldas": "Az ABD háromszög szögösszegéből α = 180° − 2 · 50° = 80°."
+    },
+    {
+      "szoveg": "Mekkora a γ szög?",
+      "valasz": 40,
+      "mintamegoldas": "AB párhuzamos DC-vel, és a BC szár merőleges DC-re, így B-nél is derékszög van. Ezt a BD átló β és γ szögre osztja, tehát γ = 90° − 50° = 40°."
+    },
+    {
+      "szoveg": "Mekkora a δ szög?",
+      "valasz": 50,
+      "mintamegoldas": "A BCD háromszög C-nél lévő szöge 90°, a B-nél lévő 40°. Így δ = 180° − 90° − 40° = 50°."
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "AB és DC párhuzamos alapok. BC mindkettőre merőleges. A BD átló az 50°-os ADB és a δ szöget választja el. β az ABD, γ a DBC szög."
+}

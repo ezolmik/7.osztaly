@@ -1,0 +1,36 @@
+{
+  "cim": "Derékszögű és egyenlő szárú háromszögek",
+  "szoveg": "Az ABC háromszög C-nél derékszögű. D az AC, E az AB oldalon van az ábra szerint. BE = CE, CD = ED és DA = EA. Az A csúcsnál lévő α szög 36°. Mérés nélkül határozd meg a kért szögeket!",
+  "cimkek": [
+    "egyenlo-szaru-haromszog"
+  ],
+  "forras": {
+    "pdf_oldal": 37,
+    "nyomtatasi_oldal": 75,
+    "feladatszam": 10
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora az ABC szög?",
+      "valasz": 54,
+      "mintamegoldas": "Az ABC háromszögben a C-nél lévő szög derékszög. Ezért ∠ABC = 90° − 36° = 54°."
+    },
+    {
+      "szoveg": "Mekkora a BEC szög?",
+      "valasz": 72,
+      "mintamegoldas": "A BCE háromszögben BE = CE, a B-nél lévő alapszög 54°. Így ∠BEC = 180° − 2 · 54° = 72°."
+    },
+    {
+      "szoveg": "Mekkora a DEA szög?",
+      "valasz": 72,
+      "mintamegoldas": "A DEA háromszögben DA = EA, és ∠DAE = 36°. Ezért a D-nél és E-nél lévő két alapszög egyenlő. Így ∠DEA = (180° − 36°) : 2 = 72°."
+    },
+    {
+      "szoveg": "Mekkora a CED szög?",
+      "valasz": 36,
+      "mintamegoldas": "B, E és A egy egyenesen vannak. Az E-nél lévő BEC, CED és DEA szögek összege 180°. Innen ∠CED = 180° − 72° − 72° = 36°."
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "D a C és A közötti, E a B és A közötti pont. E össze van kötve C-vel és D-vel."
+}

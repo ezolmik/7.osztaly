@@ -1,0 +1,36 @@
+{
+  "cim": "Két egyenlő szárú háromszög egy ábrán",
+  "szoveg": "Az ABC háromszög AB oldalán a pontok sorrendje A, Q, P, B. AP = AC és BQ = BC. A CPB szög 118°, a QCP szög 44°.",
+  "cimkek": [
+    "egyenlo-szaru-haromszog"
+  ],
+  "forras": {
+    "pdf_oldal": 11,
+    "nyomtatasi_oldal": 25,
+    "feladatszam": 5
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora az APC háromszög P csúcsánál lévő δ szög?",
+      "valasz": 62,
+      "mintamegoldas": "A P-nél jelölt szögek mellékszögek, ezért δ = 180° − 118° = 62°."
+    },
+    {
+      "szoveg": "Mekkora az ABC háromszög A csúcsánál lévő α szög?",
+      "valasz": 56,
+      "mintamegoldas": "AP = AC, ezért az APC háromszög P-nél és C-nél lévő szöge 62°. Innen α = 180° − 2 · 62° = 56°."
+    },
+    {
+      "szoveg": "Mekkora az ABC háromszög B csúcsánál lévő β szög?",
+      "valasz": 32,
+      "mintamegoldas": "A CPQ háromszögben ∠CQP = 180° − 62° − 44° = 74°. Ez a BQC szög is. BQ = BC, ezért a BCQ háromszög C-nél és Q-nál lévő alapszöge 74°. Innen β = 180° − 2 · 74° = 32°."
+    },
+    {
+      "szoveg": "Mekkora az ABC háromszög C csúcsánál lévő γ szög?",
+      "valasz": 92,
+      "mintamegoldas": "Az ABC háromszög szögösszegéből γ = 180° − 56° − 32° = 92°."
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "C a Q és P ponttal is össze van kötve. α, β, γ az ABC háromszög A, B, illetve C csúcsánál lévő belső szög. δ az APC szög, mellette a CPB szög 118°."
+}

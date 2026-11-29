@@ -1,0 +1,36 @@
+{
+  "cim": "Egyenlő szakaszok a háromszögön kívül",
+  "szoveg": "Az ABC egyenlő szárú háromszög szárszöge az A csúcsnál 40°. Q az AB oldal B-n túli meghosszabbításán van, és BQ = BC. P a CB oldal B-n túli meghosszabbításán van, és BP = BA.",
+  "cimkek": [
+    "egyenlo-szaru-haromszog"
+  ],
+  "forras": {
+    "pdf_oldal": 24,
+    "nyomtatasi_oldal": 40,
+    "feladatszam": 5
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora a γ szög?",
+      "valasz": 70,
+      "mintamegoldas": "Az ABC háromszög két alapszöge egyenlő. Ezért γ = (180° − 40°) : 2 = 70°."
+    },
+    {
+      "szoveg": "Mekkora az ε szög?",
+      "valasz": 35,
+      "mintamegoldas": "∠QBC = 180° − 70° = 110°. A BCQ háromszögben BC = BQ, ezért ε = (180° − 110°) : 2 = 35°."
+    },
+    {
+      "szoveg": "Mekkora a δ szög?",
+      "valasz": 35,
+      "mintamegoldas": "∠ABP = 180° − 70° = 110°. Az ABP háromszögben BA = BP, ezért δ = (180° − 110°) : 2 = 35°."
+    },
+    {
+      "szoveg": "Mekkora az α szög?",
+      "valasz": 40,
+      "mintamegoldas": "∠PBQ = ∠ABC = 70°, mert csúcsszögek. BP = BA és BQ = BC, ezért a PBQ és ABC háromszögek egybevágók. A P-nél lévő α az ABC háromszög A-nál lévő szögének felel meg, tehát 40°."
+    }
+  ],
+  "abra": "abra.png",
+  "abra_leiras": "P, B és C egy egyenesen vannak, A, B és Q szintén. P és Q között szaggatott szakasz van. γ a BCA, ε a BQC, δ az APB, α a BPQ szög."
+}

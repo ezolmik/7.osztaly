@@ -1,0 +1,20 @@
+{
+  "cim": "Szögek aránya egy négyszögben",
+  "szoveg": "Egy négyszög két belső szögének aránya 4 : 3. A másik két belső szög 35°-kal, illetve 52°-kal nagyobb a négyszög legkisebb szögénél.",
+  "cimkek": [
+    "szogek-aranya",
+    "negyszogek"
+  ],
+  "forras": {
+    "pdf_oldal": 21,
+    "nyomtatasi_oldal": 35,
+    "feladatszam": 6
+  },
+  "kerdesek": [
+    {
+      "szoveg": "Mekkora a négyszög legkisebb belső szöge? Írd le a számolás menetét is!",
+      "valasz": 63,
+      "mintamegoldas": "A két arányos szög 4x és 3x. A másik két szög nagyobb a legkisebbnél, ezért a legkisebb szög 3x. A másik két szög 3x + 35° és 3x + 52°. A négyszög szögösszegéből 13x + 87° = 360°, így x = 21°. A legkisebb szög 3 · 21° = 63°."
+    }
+  ]
+}
