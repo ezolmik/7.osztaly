@@ -1,0 +1,298 @@
+{
+  "cimkek": {
+    "egyenlo-szaru-haromszog": "Egyenlő szárú háromszög",
+    "szogfelezes": "Szögfelezés",
+    "magassag-es-meroleges": "Magasság és oldalfelező merőleges",
+    "negyszogek": "Négyszögek",
+    "szogek-aranya": "Szögek aránya"
+  },
+  "feladatok": [
+    {
+      "id": "f001",
+      "cim": "Szögfelező az alap meghosszabbításánál",
+      "cimkek": [
+        "egyenlo-szaru-haromszog",
+        "szogfelezes"
+      ]
+    },
+    {
+      "id": "f002",
+      "cim": "Két egyenlő szárú háromszög közös oldallal",
+      "cimkek": [
+        "egyenlo-szaru-haromszog",
+        "szogfelezes"
+      ]
+    },
+    {
+      "id": "f003",
+      "cim": "Négyzet egy ötszögben",
+      "cimkek": [
+        "negyszogek",
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f004",
+      "cim": "Szabályos háromszög meghosszabbított oldallal",
+      "cimkek": [
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f005",
+      "cim": "Egyenlő szárú háromszög elforgatása",
+      "cimkek": [
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f006",
+      "cim": "Külső pont és két egyenlő szárú háromszög",
+      "cimkek": [
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f007",
+      "cim": "Szögfelező egy négyszögben",
+      "cimkek": [
+        "negyszogek",
+        "szogfelezes",
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f008",
+      "cim": "Három egyenlő részre osztott szög",
+      "cimkek": [
+        "szogek-aranya",
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f009",
+      "cim": "Háromszög a háromszögben",
+      "cimkek": [
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f010",
+      "cim": "Szögfelező és oldalfelező merőleges",
+      "cimkek": [
+        "szogfelezes",
+        "magassag-es-meroleges",
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f011",
+      "cim": "Két egyenlő szárú háromszög egy ábrán",
+      "cimkek": [
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f012",
+      "cim": "Külső magasság és belső szögfelező",
+      "cimkek": [
+        "szogfelezes",
+        "magassag-es-meroleges"
+      ]
+    },
+    {
+      "id": "f013",
+      "cim": "Külső szögfelező és magasságvonal",
+      "cimkek": [
+        "szogfelezes",
+        "magassag-es-meroleges"
+      ]
+    },
+    {
+      "id": "f014",
+      "cim": "Átlók és egyenlő szakaszok",
+      "cimkek": [
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f015",
+      "cim": "Belső és külső szögfelező",
+      "cimkek": [
+        "szogfelezes",
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f016",
+      "cim": "Öt egyenlő szakasz egy négyszögben",
+      "cimkek": [
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f017",
+      "cim": "Két egyenlő szárú háromszög átlókkal",
+      "cimkek": [
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f018",
+      "cim": "Két belső szögfelező metszéspontja",
+      "cimkek": [
+        "szogfelezes",
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f019",
+      "cim": "Szögek aránya egy háromszögben",
+      "cimkek": [
+        "szogek-aranya"
+      ]
+    },
+    {
+      "id": "f020",
+      "cim": "Szögfelező egy külső magasság mellett",
+      "cimkek": [
+        "szogfelezes",
+        "magassag-es-meroleges"
+      ]
+    },
+    {
+      "id": "f021",
+      "cim": "Szögek aránya egy négyszögben",
+      "cimkek": [
+        "szogek-aranya",
+        "negyszogek"
+      ]
+    },
+    {
+      "id": "f022",
+      "cim": "Szögfelező és felezőmerőleges",
+      "cimkek": [
+        "szogfelezes",
+        "magassag-es-meroleges",
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f023",
+      "cim": "Egyenlő szárú háromszög segédpontokkal",
+      "cimkek": [
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f024",
+      "cim": "Egyenlő szakaszok a háromszögön kívül",
+      "cimkek": [
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f025",
+      "cim": "Oldalfelező merőleges egy négyszögben",
+      "cimkek": [
+        "negyszogek",
+        "magassag-es-meroleges",
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f026",
+      "cim": "Szögfelezés két csúcsnál",
+      "cimkek": [
+        "szogfelezes",
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f027",
+      "cim": "Elforgatás és négyszög",
+      "cimkek": [
+        "egyenlo-szaru-haromszog",
+        "negyszogek"
+      ]
+    },
+    {
+      "id": "f028",
+      "cim": "A magasság és a szögfelező metszésszöge",
+      "cimkek": [
+        "szogfelezes",
+        "magassag-es-meroleges"
+      ]
+    },
+    {
+      "id": "f029",
+      "cim": "Egyenlő távolságok a felezőmerőlegesen",
+      "cimkek": [
+        "magassag-es-meroleges",
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f030",
+      "cim": "Külső szögfelező a C csúcsnál",
+      "cimkek": [
+        "szogfelezes"
+      ]
+    },
+    {
+      "id": "f031",
+      "cim": "Derékszögű trapéz egy átlóval",
+      "cimkek": [
+        "negyszogek",
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f032",
+      "cim": "Két szögfelező és egy különleges négyszög",
+      "cimkek": [
+        "negyszogek",
+        "szogfelezes",
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f033",
+      "cim": "Renáta három állítása",
+      "cimkek": [
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f034",
+      "cim": "Szögfelező az egyenlő szárú háromszögben",
+      "cimkek": [
+        "egyenlo-szaru-haromszog",
+        "szogfelezes"
+      ]
+    },
+    {
+      "id": "f035",
+      "cim": "Háromszög az átmérő fölött",
+      "cimkek": [
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f036",
+      "cim": "Derékszögű háromszög és egyenlő szakaszok",
+      "cimkek": [
+        "magassag-es-meroleges",
+        "szogfelezes",
+        "egyenlo-szaru-haromszog"
+      ]
+    },
+    {
+      "id": "f037",
+      "cim": "Derékszögű és egyenlő szárú háromszögek",
+      "cimkek": [
+        "egyenlo-szaru-haromszog"
+      ]
+    }
+  ]
+}

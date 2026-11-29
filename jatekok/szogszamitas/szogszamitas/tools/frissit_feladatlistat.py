@@ -1,4 +1,4 @@
-"""Ellenőrzi a feladatmappákat és előállítja a data/index.json fájlt."""
+"""Ellenőrzi a feladatmappákat és előállítja a játék és a kereső listáját."""
 
 import json
 import math
@@ -72,11 +72,11 @@ def is_browser_number(number):
     return math.isfinite(number)
 
 
-def task_problems(folder, validator, known_tags):
+def read_task(folder, validator, known_tags):
     try:
         task = read_json(folder / "feladat.json")
     except (OSError, ValueError) as exc:
-        return [f"feladat.json: {exc}"]
+        return None, [f"feladat.json: {exc}"]
 
     errors = list(validator.iter_errors(task))
     if errors:
@@ -84,17 +84,17 @@ def task_problems(folder, validator, known_tags):
         for error in errors:
             location = ".".join(map(str, error.absolute_path)) or "feladat.json"
             messages.append(f"{location}: {error.message}")
-        return messages
-    return list(validate_content(folder, task, known_tags))
+        return None, messages
+    return task, list(validate_content(folder, task, known_tags))
 
 
-def write_index(ids):
-    index = DATA / "index.json"
+def write_index(filename, content):
+    index = DATA / filename
     with NamedTemporaryFile(
         mode="w", encoding="utf-8", dir=DATA, prefix=".index-", delete=False
     ) as temporary:
         temporary_path = Path(temporary.name)
-        json.dump(ids, temporary, ensure_ascii=False, indent=2)
+        json.dump(content, temporary, ensure_ascii=False, indent=2)
         temporary.write("\n")
 
     try:
@@ -106,24 +106,33 @@ def write_index(ids):
 
 def main():
     validator = Draft202012Validator(read_json(TOOLS / "feladat.schema.json"))
-    known_tags = set(read_json(TOOLS / "cimkek.json"))
+    topics = read_json(TOOLS / "cimkek.json")
+    known_tags = set(topics)
     DATA.mkdir(exist_ok=True)
     folders = sorted(
         (p for p in DATA.iterdir() if p.is_dir() and TASK_ID.fullmatch(p.name)),
         key=lambda p: (int(p.name[1:]), p.name),
     )
 
-    problems = [
-        f"{folder.name}: {problem}"
-        for folder in folders
-        for problem in task_problems(folder, validator, known_tags)
-    ]
+    problems = []
+    records = []
+    for folder in folders:
+        task, errors = read_task(folder, validator, known_tags)
+        if errors:
+            problems.extend(f"{folder.name}: {error}" for error in errors)
+        else:
+            records.append({
+                "id": folder.name,
+                "cim": task["cim"],
+                "cimkek": task.get("cimkek", []),
+            })
     if problems:
         print("\n".join(problems), file=sys.stderr)
         return 1
 
-    write_index([folder.name for folder in folders])
-    print(f"data/index.json · {len(folders)} feladat")
+    write_index("kereso.json", {"cimkek": topics, "feladatok": records})
+    write_index("index.json", [record["id"] for record in records])
+    print(f"data/index.json és data/kereso.json · {len(records)} feladat")
     return 0
 
 
