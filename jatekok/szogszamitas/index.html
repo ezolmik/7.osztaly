@@ -12,10 +12,13 @@
   <main class="shell">
     <header class="masthead">
       <h1>Szögszámítás</h1>
-      <p id="progress" class="progress" aria-live="polite" hidden></p>
+      <div class="masthead-actions">
+        <p id="progress" class="progress" aria-live="polite" hidden></p>
+        <button id="switch-mode" class="secondary" type="button" hidden>Feladatkereső</button>
+      </div>
     </header>
 
-    <section aria-label="Feladat">
+    <section id="mixed-practice" aria-label="Vegyes gyakorlás">
       <p id="bank-status" class="bank-status" role="status">Feladatok betöltése…</p>
       <button id="retry" class="secondary" type="button" hidden>Újrapróbálom</button>
       <div id="task"></div>
@@ -24,6 +27,34 @@
         <button id="next" class="primary" type="button">Új feladat →</button>
       </nav>
       <noscript>A játék futtatásához engedélyezd a JavaScriptet a böngészőben.</noscript>
+    </section>
+
+    <section id="task-search" class="task-card search-card" aria-labelledby="search-title" hidden>
+      <h2 id="search-title" class="task-heading" tabindex="-1">Feladatkereső</h2>
+      <form id="search-filters" class="search-filters" hidden>
+        <div class="number-search">
+          <label for="search-number">Feladat sorszáma</label>
+          <input id="search-number" type="search" inputmode="numeric" enterkeyhint="go" autocomplete="off" placeholder="pl. 25">
+        </div>
+        <fieldset id="topic-filter" class="topic-filter">
+          <legend>Témák</legend>
+          <p class="filter-help">Több téma esetén mindegyiknek egyeznie kell.</p>
+          <div id="search-topics" class="topic-options"></div>
+        </fieldset>
+        <button id="clear-search" class="text-button filter-clear" type="button" hidden>Szűrők törlése</button>
+      </form>
+      <div class="results-head">
+        <p id="search-status" class="search-status" role="status"></p>
+        <button id="search-retry" class="secondary" type="button" hidden>Újrapróbálom</button>
+        <button id="draw-result" class="secondary" type="button" hidden>Sorsolás a találatokból</button>
+      </div>
+      <ul id="search-results" class="search-results"></ul>
+    </section>
+
+    <section id="selected-practice" aria-label="Kiválasztott feladat" hidden>
+      <button id="back-to-search" class="secondary results-back" type="button">← Vissza a találatokhoz</button>
+      <p id="selected-status" class="bank-status" role="status" hidden></p>
+      <div id="selected-task"></div>
     </section>
   </main>
 </body>

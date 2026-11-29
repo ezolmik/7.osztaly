@@ -1,6 +1,14 @@
 # Szögszámítás
 
-Nyolcadikos felvételi gyakorló. A játékban 18 feladat próbálható ki (3. sprint). A böngésző egy feladatot mutat egyszerre. Az **Ellenőrzés** alkérdésenként jelez. Az **Új feladat** a bankból sorsol. Egy körön belül minden feladat egyszer jön elő. Az **Előző feladat** gombbal az adott körben vissza lehet térni a korábbi válaszokhoz.
+Hetedikes szögszámítási gyakorló a háromszögek témaköréhez, a nyolcadikos felvételik feladatai alapján. A játékban 37 feladat próbálható ki. A böngésző egy feladatot mutat egyszerre. Az **Ellenőrzés** alkérdésenként jelez. Az **Új feladat** a bankból sorsol. Egy körön belül minden feladat egyszer jön elő. Az **Előző feladat** gombbal az adott körben vissza lehet térni a korábbi válaszokhoz.
+
+## Feladatkereső
+
+Induláskor a vegyes gyakorlás jelenik meg. A **Feladatkereső** gomb megnyitja a teljes feladatlistát. Egy feladatot kattintással nyithatsz meg.
+
+- **Feladat sorszáma** mezőbe például `25` vagy `f025` írható. Enterrel megnyithatod az egyetlen találatot. A sorszámos keresés a teljes bankban keres.
+- A témák bejelölésével szűkítheted a listát. Több téma esetén az összes kijelölt témának egyeznie kell. A **Sorsolás a találatokból** gomb a szűrt feladatok közül választ.
+- A **Vissza a vegyes gyakorláshoz** gombbal visszatérhetsz a megkezdett vegyes feladathoz. A válaszaid és visszajelzéseid az oldal frissítéséig megmaradnak.
 
 ## Helyi megnyitás
 
@@ -11,7 +19,7 @@ cd szogszamitas
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-A böngészőben nyisd meg a [http://127.0.0.1:8000/](http://127.0.0.1:8000/) címet. A feladatlista a csomagban van, ezért ehhez elég a Python 3.
+A böngészőben nyisd meg a [http://127.0.0.1:8000/](http://127.0.0.1:8000/) címet. A feladatlista és a kereső fájlja a csomagban van, ezért ehhez elég a Python 3.
 
 ## Új feladat felvétele
 
@@ -20,20 +28,21 @@ A böngészőben nyisd meg a [http://127.0.0.1:8000/](http://127.0.0.1:8000/) c�
 3. Futtasd a feladatlista frissítését. A szkript ellenőrzi az adatokat, a címkéket és az ábrák meglétét.
 4. Töltsd újra a játékot. Egy feladat törlésekor vedd ki a mappáját, és futtasd újra ugyanazt a szkriptet.
 
-A frissítéshez szükséges függőség egyszeri telepítése a játék könyvtárában.
+A feladatlista frissítése a mappák változtatása után a játék könyvtárából.
+
+```bash
+python3 tools/frissit_feladatlistat.py
+```
+
+A frissítő szkript a `jsonschema` csomag 4.18-as vagy újabb 4-es verzióját használja. Ha a rendszer Pythonjával lefut, ennyi elég. Ha a csomag hiányzik, vagy túl régi, használhatsz külön környezetet.
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r tools/requirements.txt
-```
-
-Frissítés a mappák változtatása után.
-
-```bash
 .venv/bin/python tools/frissit_feladatlistat.py
 ```
 
-Sikeres futáskor a szkript újraírja a `data/index.json`-t. Ha nincs feladat, a fájlba `[]` kerül. Hibás feladatfájlnál a szkript kiírja a mappát és a hibás mezőt. A publikálási folyamatban ugyanez a lépés futtatható az oldalfájlok feltöltése előtt. A játék relatív útvonalakat használ, így például a `jatekok/szogszamitas/` útvonal alatt is fut.
+Sikeres futáskor a szkript frissíti a vegyes gyakorlás `data/index.json` fájlját és a `data/kereso.json` keresőlistát. Mindkettő a feladatmappákból készül. Hibás feladatfájlnál a szkript kiírja a mappát és a hibás mezőt. A publikálási folyamatban ugyanez a lépés futtatható az oldalfájlok feltöltése előtt. A játék relatív útvonalakat használ, így például a `jatekok/szogszamitas/` útvonal alatt is fut.
 
 ## Témacímkék
 
@@ -47,7 +56,7 @@ A teljes listát a `tools/cimkek.json` tárolja. A feladat `cimkek` mezőjében 
 | `negyszogek` | Négyszögek |
 | `szogek-aranya` | Szögek aránya |
 
-Olyan címkéket adj meg, amelyek a megoldásban ténylegesen szerepelnek. Több téma is megadható. A címkék a későbbi kereséshez kerültek a feladatfájlokba. A sorszámot a mappa azonosítója adja, például `f025` a 25. feladat.
+Olyan címkéket adj meg, amelyek a megoldásban ténylegesen szerepelnek. Több téma is megadható. Ezekből a címkékből dolgozik a Feladatkereső. A sorszámot a mappa azonosítója adja, például `f025` a 25. feladat.
 
 ## Melyik mintát másoljam?
 
