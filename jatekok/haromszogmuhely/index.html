@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="hu">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Háromszögműhely · Háromszögek szerkesztése</title>
+<style>
+:root{color-scheme:light;--ink:#172e31;--muted:#456368;--line:#c9dcda;--accent:#086458;--paper:#f0f7f5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header,main{max-width:1040px;margin:auto;padding:20px clamp(14px,4vw,36px)}header{padding-top:32px;padding-bottom:0}header p{margin:0;color:var(--accent);font-weight:700}h1{font-size:clamp(2rem,6vw,3.55rem);line-height:1.04;letter-spacing:-.05em;margin:.2em 0 .45em}
+h2{font-size:1.35rem;margin:0}p{margin:.45em 0 .75em}nav,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px}
+button{cursor:pointer;font-weight:650}button[aria-pressed=true],button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #aa570e;outline-offset:2px}
+.card{margin-top:16px;background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(12px,3vw,24px)}
+.grid{display:grid;grid-template-columns: minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}.grid>div{min-width:0}
+.board{display:block;width:100%;height:auto;background:#f8fcfb;border:1px solid var(--line);border-radius:12px}
+.board.interactive{cursor:crosshair;touch-action:manipulation}.controls>.row,.controls>fieldset{margin-bottom:10px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:8px 12px 12px;margin:0 0 12px}legend{font-weight:650}label{display:inline-flex;align-items:center;gap:5px}
+.label-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.label-grid label{justify-content:space-between}.label-grid select{min-width:64px}
+.guided-answers{display:grid}.guided-answers button{text-align:left}.status{color:var(--accent);min-height:1.5em;margin-bottom:0;font-weight:550}.muted{color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:740px){.grid{grid-template-columns:1fr;gap:12px}}
+
+.lesson-picker{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;margin-bottom:16px}
+.lesson-picker select{width:100%;text-overflow:ellipsis}.exercise-nav{margin-bottom:12px}
+.data{font-weight:650;color:var(--accent)}.controls button{white-space:normal}
+#targets{margin-top:8px}.targets-label{width:100%;margin:0;color:var(--muted)}
+.status{margin-top:12px}.toolbar{margin-bottom:12px}
+@media(max-width:480px){.lesson-picker{grid-template-columns:1fr}}
+</style>
+<header><p>7. osztály · Geometria</p><h1>Háromszögműhely</h1></header>
+<main>
+  <div class="lesson-picker">
+    <label for="lesson">Tanmenet · Óra</label>
+    <select id="lesson"></select>
+  </div>
+  <nav id="practice" class="row exercise-nav" aria-label="Gyakorlók">
+    <button id="basic" type="button">Alapszerkesztések</button>
+    <button id="triangle" type="button">Háromszögszerkesztés</button>
+  </nav>
+  <section class="card" aria-labelledby="title">
+    <h2 id="title"></h2>
+    <p id="prompt"></p>
+    <p id="measurements" class="data"></p>
+    <div id="work" class="grid">
+      <div>
+        <canvas id="board" class="board interactive" width="640" height="420" aria-label="Szerkesztőábra. A pontok az ábra alatti gombokkal is kijelölhetők."></canvas>
+        <div id="targets" class="row"></div>
+      </div>
+      <div class="controls">
+        <div id="tools" class="row toolbar" aria-label="Szerkesztőeszközök"></div>
+        <div id="parameters" class="row"></div>
+        <p id="instruction" class="muted" aria-live="polite"></p>
+        <div class="row">
+          <button id="undo" type="button">Visszavonás</button>
+          <button id="check" type="button" class="primary">Ellenőrzés</button>
+          <button id="hint" type="button">Segítség</button>
+        </div>
+        <p id="status" class="status" role="status"></p>
+        <button id="next" type="button">Új feladat</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+'use strict';
+
+const lessons = [
+  'Háromszögek szerkesztése – ismétlés',
+  'Háromszögek egybevágósága',
+  'A háromszög-egyenlőtlenség',
+  'Összefüggések a háromszög szögei között – bizonyítással',
+  'Szögszámítási feladatok',
+  'A háromszög köré írt kör',
+  'A háromszögbe írt kör',
+  'A háromszög magasságvonalai',
+  'A háromszög középvonalai',
+  'A háromszög súlyvonalai',
+  'Összefoglalás',
+  'Témazáró dolgozat'
+];
+
+const $ = id => document.getElementById(id);
+const canvas = $('board');
+const ctx = canvas.getContext('2d');
+const EPS = 0.0001;
+const ink = '#253d43';
+const green = '#086458';
+const scale = 23;
+const point = (x,y) => ({x,y});
+const named = (label,x,y) => ({...point(x,y),label});
+const add = (a,b) => point(a.x+b.x,a.y+b.y);
+const sub = (a,b) => point(a.x-b.x,a.y-b.y);
+const multiply = (a,n) => point(a.x*n,a.y*n);
+const dot = (a,b) => a.x*b.x+a.y*b.y;
+const cross = (a,b) => a.x*b.y-a.y*b.x;
+const norm = a => Math.hypot(a.x,a.y);
+const distance = (a,b) => norm(sub(a,b));
+const close = (a,b) => distance(a,b) < EPS;
+const midpoint = (a,b) => multiply(add(a,b),0.5);
+const rotate = (p,degrees) => {
+  const rad = degrees * Math.PI / 180;
+  return point(p.x*Math.cos(rad)+p.y*Math.sin(rad),p.y*Math.cos(rad)-p.x*Math.sin(rad));
+};
+const along = (p,length,angle) => add(p,rotate(point(length,0),angle));
+const line = (a,b,kind = 'line') => ({kind,a,b});
+const circle = (center,r) => ({kind:'circle',center,r});
+const horizontal = (p,y = p.y) => line(point(65,y),point(575,y));
+const sameDirection = (a,b) => Math.abs(cross(a,b)) < EPS*norm(a)*norm(b) && dot(a,b) > 0;
+const direction = object => sub(object.b,object.a);
+const containsParameter = (kind,t) => kind === 'line' ||
+  (t >= -EPS && (kind === 'ray' || t <= 1+EPS));
+
+function lineCircle(object,c) {
+  const d = direction(object);
+  const fromCenter = sub(object.a,c.center);
+  const length = norm(d);
+  const foot = -dot(d,fromCenter)/(length*length);
+  const separation = norm(add(fromCenter,multiply(d,foot)));
+  if (separation > c.r+EPS) return [];
+  const offset = Math.sqrt(Math.max(0,c.r*c.r-separation*separation))/length;
+  return (offset < EPS ? [foot] : [foot-offset,foot+offset])
+    .filter(t => containsParameter(object.kind,t)).map(t => add(object.a,multiply(d,t)));
+}
+
+function circleCircle(a,b) {
+  const d = distance(a.center,b.center);
+  if (d < EPS || d > a.r+b.r+EPS || d < Math.abs(a.r-b.r)-EPS) return [];
+  const axis = multiply(sub(b.center,a.center),1/d);
+  const projection = (a.r*a.r-b.r*b.r+d*d)/(2*d);
+  const middle = add(a.center,multiply(axis,projection));
+  const height = Math.sqrt(Math.max(0,a.r*a.r-projection*projection));
+  const offset = multiply(point(-axis.y,axis.x),height);
+  return height < EPS ? [middle] : [add(middle,offset),sub(middle,offset)];
+}
+
+function intersections(a,b) {
+  if (a.kind === 'circle') return b.kind === 'circle' ? circleCircle(a,b) : lineCircle(b,a);
+  if (b.kind === 'circle') return lineCircle(a,b);
+  const d = direction(a), e = direction(b), start = sub(b.a,a.a);
+  const determinant = cross(d,e);
+  if (Math.abs(determinant) < EPS) return [];
+  const t = cross(start,e)/determinant, u = cross(start,d)/determinant;
+  return containsParameter(a.kind,t) && containsParameter(b.kind,u) ? [add(a.a,multiply(d,t))] : [];
+}
+
+function onLine(p,object) {
+  const d = direction(object);
+  return Math.abs(cross(sub(p,object.a),d)) <= EPS*norm(d);
+}
+
+const integer = (low,high) => low + Math.floor(Math.random()*(high-low+1));
+const pick = values => values[integer(0,values.length-1)];
+
+function baseExercise(title,prompt,givens,objects,hint,validate,angles = [],lengths = []) {
+  return {title,prompt,givens,objects,hint,validate,angles,lengths};
+}
+
+function lengthCopy() {
+  const units = integer(3,8), A = named('A',integer(85,145),100), B = named('B',A.x+scale*units,100);
+  const O = named('O',integer(100,185),268), end = add(O,point(scale*units,0));
+  return baseExercise('Szakaszmásolás','Mérd rá az AB szakaszt az O kezdőpontú félegyenesre! Húzd meg a kimért szakaszt.',
+    [A,B,O],[line(A,B,'segment'),line(O,add(O,point(1,0)),'ray')],
+    'Vedd körzőnyílásba AB hosszát, majd O-ból húzz kört. A metszéspont és O adja a szakasz két végpontját.',
+    ({objects}) => objects.some(o => o.kind === 'segment' &&
+      ((close(o.a,O) && close(o.b,end)) || (close(o.b,O) && close(o.a,end)))));
+}
+
+function angleExercise(copy) {
+  const degrees = pick([35,40,45,50,55,60,65,75,80]);
+  const A = named('A',copy ? 125 : 150,copy ? 190 : 275);
+  const O = named('O',integer(330,385),315);
+  const objects = [line(A,along(A,1,0),'ray'),line(A,along(A,1,degrees),'ray')];
+  if (copy) {
+    // A minta két véges szárral látszik, így a másolat ábrája jól elkülönül.
+    objects.splice(0,2,line(A,along(A,150,0),'segment'),line(A,along(A,150,degrees),'segment'));
+    objects.push(line(O,along(O,1,0),'ray'));
+  }
+  const origin = copy ? O : A;
+  const goal = rotate(point(1,0),copy ? degrees : degrees/2);
+  return baseExercise(copy ? 'Szögmásolás' : 'Szögfelező',
+    copy ? 'Másold át az A csúcsú szöget az O-ból induló félegyeneshez, a félegyenes fölé!' :
+      'Szerkeszd meg az A csúcsú szög felező félegyenesét!',
+    copy ? [A,O] : [A],objects,
+    copy ? 'A mintaszög csúcsából és O-ból húzz azonos sugarú kört. Vedd körzőnyílásba a mintán kapott két metszéspont távolságát, majd vidd át ezt a távolságot az O középpontú körre.' :
+      'Az A-ból húzott kör kijelöl két pontot a szárakon. Ezekből azonos sugárral húzz két új kört, majd kösd össze A-t a szög belsejében kapott metszésponttal félegyenessel.',
+    ({objects}) => objects.some(o => o.kind === 'ray' && close(o.a,origin) && sameDirection(direction(o),goal)));
+}
+
+function bisector() {
+  const A = named('A',integer(180,235),integer(185,230));
+  const B = named('B',A.x+scale*integer(4,8),A.y);
+  const M = midpoint(A,B);
+  return baseExercise('Szakaszfelezés','Szerkeszd meg az AB felezőmerőlegesét, majd jelöld meg a felezőpontot a Megjelölés eszközzel!',
+    [A,B],[line(A,B,'segment')],
+    'A-ból és B-ből húzz azonos sugarú köröket, az AB felénél nagyobb sugárral. A két metszéspont egyenese metszi a szakaszt a felezőpontban.',
+    ({objects,marks}) => marks.some(p => close(p,M)) && objects.some(o =>
+      o.kind === 'line' && onLine(M,o) && Math.abs(direction(o).x) < EPS));
+}
+
+function perpendicular(parallel, through) {
+  const y = integer(225,270);
+  const P = named(parallel ? 'R' : through ? 'P' : 'Q',integer(270,360),through ? y : y-integer(65,105));
+  return baseExercise(parallel ? 'Párhuzamos szerkesztése' : 'Merőleges szerkesztése',
+    'Szerkessz az e egyenesre ' + (parallel ? 'párhuzamos' : 'merőleges') + ' egyenest a ' + P.label + ' ponton át!',
+    [P],[{...horizontal(P,y),label:'e'}],
+    parallel ? 'Szerkessz először e-re merőlegest az adott ponton át. Erre állíts újabb merőlegest ugyanott.' :
+      'Válassz akkora sugarat, hogy az adott pontból húzott kör két pontban metssze az egyenest. A két metszéspontot összekötő szakasz felezőmerőlegese a keresett egyenes.',
+    ({objects}) => objects.some(o => o.kind === 'line' && onLine(P,o) &&
+      Math.abs(parallel ? direction(o).y : direction(o).x) < EPS));
+}
+
+function triangleExercise(type) {
+  let a,b,c,beta,gamma,alpha;
+  let A = named('A',144,303), B, C;
+  let prompt, details, hint, angles = [], lengths = [];
+  if (type === 'asa') {
+    a = integer(5,9); beta = pick([35,40,45,55,60,65]); gamma = pick([40,45,50,55,60,70]);
+    B = named('B',190,303); C = named('C',190+a*scale,303);
+    A = intersections(line(B,along(B,1,beta),'ray'),line(C,along(C,1,180-gamma),'ray'))[0];
+    details = 'a = '+a+' cm, β = '+beta+'°, γ = '+gamma+'°';
+    hint = 'A BC oldal két végpontjában szerkessz egy-egy szögszárat az alap azonos oldalára.';
+    angles = [beta,gamma]; lengths = [a];
+  } else if (type === 'sas') {
+    c = integer(5,9); a = integer(4,8); beta = pick([35,45,50,55,60,65,75,85,105,115]);
+    B = named('B',A.x+c*scale,A.y);
+    C = along(B,a*scale,180-beta);
+    details = 'a = '+a+' cm, c = '+c+' cm, β = '+beta+'°';
+    hint = 'B-nél szerkeszd meg β-t a BA irányhoz képest. Mérd rá B-től az a oldalt az új szárra.';
+    angles = [beta]; lengths = [a,c];
+  } else if (type === 'ssa') {
+    c = integer(4,7); a = c+integer(1,3); alpha = pick([30,35,40,45,55,60,65,75]);
+    B = named('B',A.x+c*scale,A.y);
+    C = intersections(line(A,along(A,1,alpha),'ray'),circle(B,a*scale))[0];
+    details = 'a = '+a+' cm, c = '+c+' cm, α = '+alpha+'°';
+    hint = 'A-nál másold fel α-t az AB irányhoz. B-ből húzz a sugarú kört, és keresd a metszéspontját az új szárral.';
+    angles = [alpha]; lengths = [a,c];
+  } else {
+    c = integer(5,9); a = integer(3,c); b = integer(Math.max(3,c-a+1),c);
+    B = named('B',A.x+c*scale,A.y);
+    C = circleCircle(circle(A,b*scale),circle(B,a*scale)).sort((p,q) => p.y-q.y)[0];
+    details = 'a = '+a+' cm, b = '+b+' cm, c = '+c+' cm';
+    hint = 'A-ból b sugarú, B-ből a sugarú kört húzz. A két kör megfelelő metszéspontja a harmadik csúcs.';
+    lengths = [a,b,c];
+  }
+  const [u,v] = type === 'asa' ? [B,C] : [A,B];
+  const apex = type === 'asa' ? A : C;
+  const apexLabel = type === 'asa' ? 'A' : 'C';
+  prompt = 'Szerkeszd meg az ABC háromszöget az alap fölé! A megadott alap '+u.label+v.label+'. Húzd meg a másik két oldalt!';
+  return {...baseExercise('Háromszög szerkesztése',prompt,[u,v],[line(u,v,'segment')],hint,
+    ({objects}) => [u,v].every(basePoint => objects.some(o => o.kind === 'segment' &&
+      ((close(o.a,basePoint)&&close(o.b,apex)) || (close(o.b,basePoint)&&close(o.a,apex))))),
+    angles,lengths), details, apexLabel, apex};
+}
+
+const basicGenerators = [lengthCopy,() => angleExercise(true),bisector,() => angleExercise(false),
+  () => perpendicular(false,true),() => perpendicular(false,false),() => perpendicular(true,false)];
+const triangleGenerators = ['sss','asa','sas','ssa'].map(type => () => triangleExercise(type));
+const decks = {basic:[],triangle:[]};
+const previous = {basic:-1,triangle:-1};
+let practice = 'basic', exercise, history, selected, tool;
+
+function drawExercise() {
+  const generators = practice === 'basic' ? basicGenerators : triangleGenerators;
+  const deck = decks[practice];
+  if (!deck.length) {
+    deck.push(...generators.keys());
+    for (let i=deck.length-1;i>0;i--) {
+      const j = integer(0,i);
+      [deck[i],deck[j]] = [deck[j],deck[i]];
+    }
+    if (deck[0] === previous[practice]) [deck[0],deck[1]] = [deck[1],deck[0]];
+  }
+  previous[practice] = deck.shift();
+  exercise = generators[previous[practice]]();
+  history = [{objects:[],marks:[]}];
+  tool = 'circle';
+  selected = [];
+  message('');
+  render();
+}
+
+const state = () => history.at(-1);
+const message = text => { $('status').textContent = text; };
+
+function availablePoints() {
+  const result = [...exercise.givens];
+  const objects = [...exercise.objects,...state().objects];
+  for (let i=0;i<objects.length;i++) {
+    for (let j=i+1;j<objects.length;j++) {
+      for (const p of intersections(objects[i],objects[j])) {
+        if (p.x < 12 || p.x > 628 || p.y < 12 || p.y > 408 || result.some(q => close(p,q))) continue;
+        result.push({...p,label:'M'+(1+result.length-exercise.givens.length)});
+      }
+    }
+  }
+  return result;
+}
+
+const tools = {
+  circle:'Körző', line:'Egyenes', ray:'Félegyenes', segment:'Szakasz', mark:'Megjelölés', angle:'Adott szög felmérése'
+};
+
+function activate(next,focus = true) {
+  tool = next;
+  selected = [];
+  message('');
+  renderBoard();
+  renderTools(focus);
+}
+
+function commit(changes) {
+  history.push({...state(),...changes});
+  selected = [];
+  message('');
+  renderBoard();
+  $('undo').disabled = false;
+}
+
+function choose(p) {
+  const current = state();
+  if (tool === 'mark') {
+    if (!current.marks.some(q => close(p,q))) commit({marks:[...current.marks,p]});
+    return;
+  }
+  const first = selected[0];
+  const second = selected[1];
+  if (tool !== 'circle' && first && close(first,p)) {
+    message('Válassz két különböző pontot!');
+    return;
+  }
+  if (tool === 'circle' && second && close(second,p)) {
+    message('A sugarat két különböző pont határozza meg.');
+    return;
+  }
+  selected.push(p);
+  const radius = tool === 'circle' ? $('radius').value : null;
+  const needed = tool === 'circle' ? (radius === 'copy' ? 3 : 1) : 2;
+  if (selected.length < needed) { renderBoard(); return; }
+  const [a,b,c] = selected;
+  let object;
+  if (tool === 'circle') {
+    object = circle(a,radius === 'copy' ? distance(b,c) : Number(radius)*scale);
+  } else if (tool === 'angle') {
+    object = line(a,add(a,rotate(sub(b,a),Number($('turn').value)*Number($('angle').value))),'ray');
+  } else {
+    object = line(a,b,tool);
+  }
+  commit({objects:[...current.objects,object]});
+}
+
+function drawObject(o,original) {
+  ctx.beginPath();
+  ctx.strokeStyle = original ? ink : o.kind === 'circle' ? '#738e90' : green;
+  ctx.lineWidth = original ? 3 : o.kind === 'circle' ? 1.8 : 2.5;
+  if (o.kind === 'circle') {
+    ctx.arc(o.center.x,o.center.y,o.r,0,Math.PI*2);
+  } else {
+    const d = direction(o);
+    const unit = multiply(d,1/norm(d));
+    const a = o.kind === 'line' ? add(o.a,multiply(unit,-900)) : o.a;
+    const b = o.kind === 'segment' ? o.b : add(o.a,multiply(unit,900));
+    ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+    if (o.label) { ctx.font = 'bold 22px system-ui'; ctx.fillStyle = ink; ctx.fillText(o.label,o.b.x,o.b.y-12); }
+  }
+  ctx.stroke();
+}
+
+function optionSelect(id,label,options,changed) {
+  const wrapper = document.createElement('label');
+  wrapper.textContent = label;
+  const select = document.createElement('select');
+  select.id = id;
+  for (const [value,name] of options) select.add(new Option(name,value));
+  if (changed) select.addEventListener('change',changed);
+  wrapper.append(select);
+  return wrapper;
+}
+
+function button(label,action) {
+  const element = document.createElement('button');
+  element.type = 'button';
+  element.textContent = label;
+  element.addEventListener('click',action);
+  return element;
+}
+
+function renderTools(focus = false) {
+  const toolbar = $('tools');
+  toolbar.replaceChildren();
+  for (const [id,label] of Object.entries(tools)) {
+    if (id === 'angle' && !exercise.angles.length) continue;
+    const element = button(label,() => activate(id));
+    element.setAttribute('aria-pressed',String(tool === id));
+    toolbar.append(element);
+    if (focus && tool === id) element.focus();
+  }
+  const parameters = $('parameters');
+  parameters.replaceChildren();
+  if (tool === 'circle') {
+    const radii = [2,3,4,5,6,7,8,9,10,11,12];
+    parameters.append(optionSelect('radius','Sugár ',[
+      ...radii.map(r => [r,r+' cm']),['copy','Két pont távolsága']
+    ],() => { selected = []; message(''); renderBoard(); }));
+    $('radius').value = String(exercise.lengths[0] || 4);
+  }
+  if (tool === 'angle') {
+    parameters.append(optionSelect('angle','Szög ', [...new Set(exercise.angles)].map(a => [a,a+'°'])),
+      optionSelect('turn','Forgás ',[[1,'Balra'],[-1,'Jobbra']]));
+  }
+  renderInstruction();
+}
+
+function renderInstruction() {
+  const n = selected.length;
+  const ordinary = n ? 'Válaszd ki a második pontot.' : 'Válaszd ki az első pontot.';
+  const instructions = {
+    circle: n ? (n === 1 ? 'A sugár méréséhez válaszd ki az első pontot.' :
+      'A sugár méréséhez válaszd ki a második pontot.') :
+      'Állítsd be a sugarat, majd válaszd ki a középpontot.',
+    mark:'Válaszd ki a megjelölendő pontot.',
+    angle:n ? 'Válassz egy pontot a szög induló szárán!' : 'Válaszd ki a szög csúcsát!',
+    ray:n ? 'Válassz egy pontot a félegyenes irányában!' : 'Válaszd ki a félegyenes kezdőpontját!'
+  };
+  $('instruction').textContent = instructions[tool] || ordinary;
+}
+
+function renderBoard() {
+  const current = state();
+  ctx.clearRect(0,0,640,420);
+  exercise.objects.forEach(o => drawObject(o,true));
+  current.objects.forEach(o => drawObject(o,false));
+  const targets = $('targets');
+  targets.replaceChildren();
+  const candidates = availablePoints();
+  candidates.forEach(p => {
+    const given = exercise.givens.includes(p);
+    const marked = current.marks.some(q => close(q,p));
+    const active = selected.some(q => close(q,p));
+    const label = exercise.apex && close(p,exercise.apex) && current.objects.filter(o => o.kind === 'segment' &&
+      (close(o.a,p) || close(o.b,p))).length >= 2 ? exercise.apexLabel : p.label;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,active || marked ? 7 : 4.5,0,2*Math.PI);
+    ctx.fillStyle = given || marked || active ? green : '#ffffff';
+    ctx.fill();
+    ctx.strokeStyle = green;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.font = given ? 'bold 24px system-ui' : '17px system-ui';
+    ctx.fillStyle = ink;
+    ctx.fillText(label,p.x+8,p.y-8);
+    const target = button(label,() => {
+      choose(p);
+      const successor = [...targets.querySelectorAll('button')].find(item => item.textContent === label);
+      successor?.focus();
+    });
+    target.setAttribute('aria-pressed',String(active || marked));
+    targets.append(target);
+  });
+  renderInstruction();
+}
+
+function render() {
+  const lesson = Number($('lesson').value);
+  const available = lesson === 0;
+  $('practice').hidden = !available;
+  $('work').hidden = !available;
+  for (const id of ['basic','triangle']) $(id).setAttribute('aria-pressed',String(practice === id));
+  $('title').textContent = available ? exercise.title : lessons[lesson];
+  $('prompt').textContent = available ? exercise.prompt : 'Ehhez az órához még nincs gyakorló.';
+  $('measurements').textContent = available ? (exercise.details || '') : '';
+  if (!available) return;
+  $('undo').disabled = history.length === 1;
+  renderTools();
+  renderBoard();
+}
+
+canvas.addEventListener('click',event => {
+  const box = canvas.getBoundingClientRect();
+  const distances = availablePoints().map(p => ({p,d:Math.hypot(
+    p.x*box.width/640-(event.clientX-box.left),p.y*box.height/420-(event.clientY-box.top)
+  )})).sort((a,b) => a.d-b.d);
+  if (distances[0]?.d < 21) choose(distances[0].p);
+});
+
+lessons.forEach((title,i) => $('lesson').add(new Option((36+i)+'. '+title,i)));
+$('lesson').value = '0';
+$('lesson').addEventListener('change',render);
+for (const id of ['basic','triangle']) $(id).addEventListener('click',() => {
+  if (practice === id) return;
+  practice = id;
+  drawExercise();
+});
+$('next').addEventListener('click',drawExercise);
+$('undo').addEventListener('click',() => {
+  if (history.length > 1) history.pop();
+  selected = [];
+  message('');
+  $('undo').disabled = history.length === 1;
+  renderBoard();
+});
+$('hint').addEventListener('click',() => message(exercise.hint));
+$('check').addEventListener('click',() => {
+  message(exercise.validate(state()) ? 'Helyes szerkesztés. Jöhet egy új feladat!' :
+    'A szerkesztés még nincs kész. Ellenőrizd a rajzot, vagy kérj segítséget!');
+});
+drawExercise();
+</script>
+</html>
