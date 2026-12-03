@@ -26,10 +26,10 @@ fieldset{border:1px solid var(--line);border-radius:10px;padding:8px 12px 12px;m
 .status{margin-top:12px}.toolbar{margin-bottom:12px}
 @media(max-width:480px){.lesson-picker{grid-template-columns:1fr}}
 </style>
-<header><p>7. osztály · Geometria</p><h1>Háromszögműhely</h1></header>
+<header><p>7. osztály · Háromszögek</p><h1>Háromszögműhely</h1></header>
 <main>
   <div class="lesson-picker">
-    <label for="lesson">Tanmenet · Óra</label>
+    <label for="lesson">Téma</label>
     <select id="lesson"></select>
   </div>
   <nav id="practice" class="row exercise-nav" aria-label="Gyakorlók">
@@ -64,7 +64,7 @@ fieldset{border:1px solid var(--line);border-radius:10px;padding:8px 12px 12px;m
 'use strict';
 
 const lessons = [
-  'Háromszögek szerkesztése – ismétlés',
+  'Háromszögek szerkesztése',
   'Háromszögek egybevágósága',
   'A háromszög-egyenlőtlenség',
   'Összefüggések a háromszög szögei között – bizonyítással',
@@ -465,7 +465,7 @@ function render() {
   $('work').hidden = !available;
   for (const id of ['basic','triangle']) $(id).setAttribute('aria-pressed',String(practice === id));
   $('title').textContent = available ? exercise.title : lessons[lesson];
-  $('prompt').textContent = available ? exercise.prompt : 'Ehhez az órához még nincs gyakorló.';
+  $('prompt').textContent = available ? exercise.prompt : 'Ehhez a témához még nincs gyakorló.';
   $('measurements').textContent = available ? (exercise.details || '') : '';
   if (!available) return;
   $('undo').disabled = history.length === 1;
@@ -481,7 +481,7 @@ canvas.addEventListener('click',event => {
   if (distances[0]?.d < 21) choose(distances[0].p);
 });
 
-lessons.forEach((title,i) => $('lesson').add(new Option((36+i)+'. '+title,i)));
+lessons.forEach((title,i) => $('lesson').add(new Option((i+1)+'. '+title,i)));
 $('lesson').value = '0';
 $('lesson').addEventListener('change',render);
 for (const id of ['basic','triangle']) $(id).addEventListener('click',() => {
